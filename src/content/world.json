@@ -1,0 +1,53 @@
+{
+  "player": {
+    "name": "Alex Lind",
+    "role": "Ekonomiassistent",
+    "company": "Fjällgren AB",
+    "address": "alex.lind@fjallgren.se"
+  },
+  "contacts": [
+    {
+      "name": "Maria Holm",
+      "role": "Ekonomichef, din chef",
+      "address": "maria.holm@fjallgren.se"
+    },
+    {
+      "name": "Jonas Berg",
+      "role": "IT-support",
+      "address": "jonas.berg@fjallgren.se"
+    },
+    { "name": "Sara Ek", "role": "Inköpare", "address": "sara.ek@fjallgren.se" }
+  ],
+  "companies": [
+    {
+      "name": "Fjällgren AB",
+      "domain": "fjallgren.se",
+      "description": "Din arbetsgivare, ett grossistföretag i Umeå."
+    },
+    {
+      "name": "Kustbanken",
+      "domain": "kustbanken.se",
+      "description": "Din bank."
+    },
+    {
+      "name": "Legimo",
+      "domain": "legimo.se",
+      "description": "Appen du använder för e-legitimation."
+    },
+    {
+      "name": "Skattekontoret",
+      "domain": "skattekontoret.se",
+      "description": "Myndigheten som hanterar skatt och återbäring."
+    },
+    {
+      "name": "Fraktia",
+      "domain": "fraktia.se",
+      "description": "Paketbolaget som levererar dina paket."
+    },
+    {
+      "name": "Streamly",
+      "domain": "streamly.se",
+      "description": "Streamingtjänsten du prenumererar på."
+    }
+  ]
+}
