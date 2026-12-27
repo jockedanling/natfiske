@@ -146,7 +146,7 @@ Phishing lurar människor för att de inte vet *var* de ska titta. Nätfiske tr�
 
 ## Öppna frågor
 - `ÖPPEN FRÅGA:` Är poängvärdena (+100, +50, −25) och stjärngränserna (90/70/50 %) balanserade? **Påverkar:** F7, F9. **Tillfälligt beslut:** värdena i ARCHITECTURE.md används och utvärderas när användaren speltestar nivå 1 (T3.1).
-- `ÖPPEN FRÅGA:` Känns det rättvist och tydligt att hela meningen är delen? Det gäller också långa meningar och meningar som delas av länkar. **Påverkar:** F4, parsern. **Tillfälligt beslut:** hela meningen är delen, och en markerad fras markeras bara i feedbacken. Det ändrades efter kallstartstestet 2026-12-25, eftersom en fras som egen del avslöjade svaret. Prövas i spiken T1.4 och avgörs i T1.5. Spiken bygger bara det tillfälliga beslutet och inga alternativ.
+- **Avgjort 2026-12-27 (T1.5):** Hela meningen är den del man flaggar. Användaren speltestade spiken och tyckte att det kändes rättvist. Den markerade frasen visas bara i feedbacken (ARCHITECTURE, "Syntax i brödtexten").
 
 ## Ordlista
 | Term | Kodnamn | Betydelse i det här projektet |
