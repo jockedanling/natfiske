@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ParseError, toParts } from "./parts.ts";
 
 // ---------------------------------------------------------------------------
 // Schema: the single source of truth for content types (docs/ARCHITECTURE.md,
@@ -87,8 +88,7 @@ export interface Content {
 }
 
 // ---------------------------------------------------------------------------
-// Invariants (docs/ARCHITECTURE.md, "Invarianter"). Invariant 8 (toParts
-// succeeds) is added together with the parser in T2.3.
+// Invariants (docs/ARCHITECTURE.md, "Invarianter").
 // ---------------------------------------------------------------------------
 
 export const EMAILS_PER_LEVEL = 6;
@@ -231,6 +231,14 @@ function checkEmail(
         `${at}: links[] entry "${linkId}" is never used in body (invariant 5)`,
       );
     }
+  }
+
+  // Invariant 8: the body parses into parts.
+  try {
+    toParts(email);
+  } catch (error) {
+    if (!(error instanceof ParseError)) throw error;
+    issues.push(`${at}: ${error.message} (invariant 8)`);
   }
 
   // Invariant 6: legit senders come from the game world.

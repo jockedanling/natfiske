@@ -163,6 +163,8 @@ type PartKind = 'from' | 'subject' | 'text' | 'link' | 'attachment';
 interface Part {
   id: string; kind: PartKind; text: string; detail?: string; clueId?: string;
   highlight?: { start: number; end: number };   // markerad fras i text (teckenindex), bara för feedback
+  before?: 'space' | 'break';                   // bara brödtext: mellanslag eller radbrytning före delen
+  trailing?: string;                            // bara länkar: skiljetecken direkt efter länken, inte klickbart
 }
 interface ParsedEmail { email: Email; header: Part[]; body: Part[][]; attachments: Part[] }
 ```
@@ -176,6 +178,9 @@ interface ParsedEmail { email: Email; header: Part[]; body: Part[][]; attachment
 
 - `<stycke>` och `<index>` räknas från 0. `<index>` räknar **bara textdelar** inom stycket. Länkdelar ligger i samma `Part[]` i läsordning men har id:t `link-<linkId>` och påverkar inte numreringen.
 - Id:na är deterministiska: samma mejl ger alltid samma id:n. Det krävs för flaggning och tester.
+- **Mellanrum:** `text` är alltid trimmad. Fältet `before` säger om det stod ett mellanslag (`'space'`) eller en enkel radbrytning (`'break'`) före delen i källtexten. Saknas fältet ska delen sättas direkt efter föregående del, till exempel en punkt efter en länk. Den första delen i ett stycke har aldrig `before`. (Tillagt i T2.3, eftersom spiken visade att gränssnittet annars måste gissa.)
+- **Radbrytning** (en enkel `\n`) avslutar alltid en mening.
+- **Skiljetecken direkt efter en länk** (`[text](link:x).`, utan mellanslag) blir ingen egen del. De hamnar i länkens `trailing` och visas efter länken utan att gå att klicka på. En klickbar punkt skulle bara vara en fälla för falsklarm. (Tillagt i T2.3.)
 - **HTML-element:** Meningsdelar i brödtexten (och länkdelar inne i text) är `<span role="button" tabIndex={0} aria-pressed={flaggad}>`. De hanterar `onClick` och reagerar på Enter och Space. Skälet är att en `<button>` inte bryts över flera rader som vanlig text, så en hel mening som knapp skulle se onaturlig ut. Avsändare, ämne och bilagor är riktiga `<button>`. Hjälpkomponenten `PartButton` döljer skillnaden.
 - **Touch:** delar väljs med ett vanligt tryck. Långtryck används inte. Delarna har `-webkit-touch-callout: none` så att iOS inte visar sin meny vid långtryck.
 - **Statusfält:** Det visas när en länkdel har hover (bara när `(hover: hover)` gäller) och när den har tangentbordsfokus (`:focus-visible`), som i en webbläsare.

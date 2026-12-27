@@ -354,6 +354,25 @@ describe("validateContent", () => {
     });
   });
 
+  describe("invariant 8: the body parses", () => {
+    it("rejects two clues in one sentence", () => {
+      const issues = issuesForEmail((e) => {
+        e.body =
+          "Hej! [[Betala|urgency]] nu eller [[stängs|sender]] i dag. Gå till [betalsidan](link:pay).";
+        e.from.clue = undefined;
+      });
+      expectIssue(issues, /two clues in one sentence.*\(invariant 8\)/);
+    });
+
+    it("rejects an unclosed marker", () => {
+      const issues = issuesForEmail((e) => {
+        e.body =
+          "Hej! [[Betala inom 24 timmar.|urgency]] Gå till [betalsidan](link:pay). [[Oj";
+      });
+      expectIssue(issues, /unmatched marker.*\(invariant 8\)/);
+    });
+  });
+
   it("reports several problems at once", () => {
     const l = level(1);
     l.emails.pop();
