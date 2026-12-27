@@ -83,7 +83,7 @@ Phishing lurar människor för att de inte vet *var* de ska titta. Nätfiske tr�
 **Som** spelare **vill jag** få poäng som speglar hur noga jag var **så att** både träffar och falsklarm spelar roll.
 **Acceptanskriterier:**
 - [ ] Poängen räknas enligt reglerna i ARCHITECTURE.md (avsnittet "Poängregler"), och de reglerna gäller.
-- [ ] Ett äkta mejl som rapporteras som phishing ger inga poäng för domen. Det ska aldrig löna sig att flagga allt.
+- [ ] Ett äkta mejl som rapporteras som phishing ger inga poäng för domen. Det ska aldrig löna sig att flagga allt. Det säkras av invariant 9 (högst en krok per tre delar) och balansvakten i `scoring.test.ts` (ARCHITECTURE, "Poängregler").
 - [ ] Poängen för ett mejl blir aldrig negativ.
 
 ### F8: Feedback efter varje mejl

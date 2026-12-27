@@ -12,9 +12,11 @@
         "address": "kundtjanst@fraktia-leverans.xyz",
         "clue": "sender-domain"
       },
-      "subject": { "text": "Ditt paket väntar – tullavgift krävs" },
+      "subject": {
+        "text": "Ditt paket väntar – tullavgift krävs"
+      },
       "receivedAt": "tis 09:14",
-      "body": "Hej! Vi har försökt leverera ditt paket med sändningsnummer 4471-0923-SE. Paketet kan inte lämnas ut förrän en tullavgift på 29 kr har betalats. [[Om avgiften inte betalas inom 24 timmar skickas paketet tillbaka till avsändaren.|urgency-24h]] Betala enkelt via [vår säkra betalsida](link:pay).\n\nTack för att du väljer Fraktia. Med vänliga hälsningar, Kundtjänst",
+      "body": "Hej! Vi har försökt leverera ditt paket med sändningsnummer 4471-0923-SE. Paketet kan inte lämnas ut förrän en tullavgift på 29 kr har betalats. [[Om avgiften inte betalas inom 24 timmar skickas paketet tillbaka till avsändaren.|urgency-24h]] Betala enkelt via [vår säkra betalsida](link:pay).\n\nDu kan också följa dina leveranser i appen. Tack för att du väljer Fraktia. Med vänliga hälsningar, Kundtjänst",
       "links": [
         {
           "id": "pay",
@@ -67,11 +69,10 @@
         "clue": "sender-domain"
       },
       "subject": {
-        "text": "Ditt konto har spärrats!!",
-        "clue": "subject-tone"
+        "text": "Viktigt: ditt konto har spärrats"
       },
       "receivedAt": "mån 22:47",
-      "body": "Bästa kund. [[Ditt konto har spärrats på grund av misstänkt aktivitet och stängs permanent i dag.|urgency-closed]] [[Logga in och bekräfta ditt personnummer och kortnummer för att häva spärren.|request-details]] [Häv spärren här](link:login)",
+      "body": "Bästa kund. Vi har upptäckt ovanlig aktivitet på ditt konto. [[Kontot har därför spärrats och stängs permanent i dag.|urgency-closed]] För att häva spärren behöver vi bekräfta din identitet. [[Logga in och ange ditt personnummer och kortnummer.|request-details]] [Häv spärren här](link:login)\n\nDet tar bara några minuter. Tack för att du hjälper oss att skydda ditt konto.\n\nMed vänliga hälsningar,\nKustbanken Säkerhet",
       "links": [
         {
           "id": "login",
@@ -86,12 +87,6 @@
           "category": "sender",
           "title": "Fel avsändardomän",
           "explanation": "Kustbanken skickar bara från @kustbanken.se. Domänen kustbanken-konto.com hör inte till banken."
-        },
-        {
-          "id": "subject-tone",
-          "category": "language",
-          "title": "Skrikig ämnesrad",
-          "explanation": "Dubbla utropstecken och en dramatisk ämnesrad ska väcka panik. Banker skriver sakligt."
         },
         {
           "id": "urgency-closed",
@@ -127,7 +122,7 @@
         "clue": "too-good"
       },
       "receivedAt": "sön 11:02",
-      "body": "Hej vinnare! Du har blivit utvald som en av våra lyckliga vinnare i årets stora dragning. [[För att få ut vinsten måste du först betala en hanteringsavgift på 495 kr.|request-fee]] [[Svara inom 48 timmar, annars går vinsten till nästa person.|urgency-48h]]",
+      "body": "Hej vinnare! Du har blivit utvald som en av våra lyckliga vinnare i årets stora dragning. Vinsten betalas ut direkt till ditt konto. [[För att få ut vinsten måste du först betala en hanteringsavgift på 495 kr.|request-fee]] Avgiften täcker administration.\n\n[[Svara inom 48 timmar, annars går vinsten till nästa person.|urgency-48h]] Vi ser fram emot ditt svar. Grattis än en gång!\n\nMed vänliga hälsningar,\nVinstlotteriet",
       "links": [],
       "attachments": [],
       "clues": [
@@ -166,9 +161,11 @@
         "address": "no-reply@streamly-betalning.net",
         "clue": "sender-domain"
       },
-      "subject": { "text": "Din betalning misslyckades" },
+      "subject": {
+        "text": "Din betalning misslyckades"
+      },
       "receivedAt": "fre 07:30",
-      "body": "Hej kära kund. [[Vi kunde inte dra pengar för ditt abonemang och därför kommer ditt konto att stängas.|language-errors]] Uppdatera dina kortuppgifter via [denna länk](link:update).",
+      "body": "Hej kära kund. [[Vi kunde inte dra pengar för ditt abonemang och därför kommer ditt konto att stängas.|language-errors]] Uppdatera dina kortuppgifter via [denna länk](link:update).\n\nOm du redan har uppdaterat dina uppgifter kan du bortse från det här mejlet.\n\nHälsningar,\nStreamly",
       "links": [
         {
           "id": "update",
@@ -187,8 +184,8 @@
         {
           "id": "language-errors",
           "category": "language",
-          "title": "Stavfel och opersonlig ton",
-          "explanation": "”Abonemang” är felstavat och ”kära kund” är opersonligt. Streamly vet vad du heter."
+          "title": "Stavfel och hot",
+          "explanation": "”Abonemang” är felstavat, och hotet om att stänga kontot ska stressa dig. Ett riktigt företag korrekturläser sina utskick och vet vad du heter."
         },
         {
           "id": "link-domain",
@@ -202,8 +199,13 @@
     {
       "id": "l1-maria-fika",
       "verdict": "legit",
-      "from": { "name": "Maria Holm", "address": "maria.holm@fjallgren.se" },
-      "subject": { "text": "Fika på fredag?" },
+      "from": {
+        "name": "Maria Holm",
+        "address": "maria.holm@fjallgren.se"
+      },
+      "subject": {
+        "text": "Fika på fredag?"
+      },
       "receivedAt": "ons 13:20",
       "body": "Hej Alex! Jag tänkte bjuda avdelningen på fika på fredag kl. 15 för att fira att bokslutet är klart. Säg till om du har någon allergi så fixar jag det.\n\n/Maria",
       "links": [],
@@ -214,11 +216,21 @@
     {
       "id": "l1-kustbanken-nyhetsbrev",
       "verdict": "legit",
-      "from": { "name": "Kustbanken", "address": "nyhetsbrev@kustbanken.se" },
-      "subject": { "text": "NYHET! Spara smartare i januari!!!" },
+      "from": {
+        "name": "Kustbanken",
+        "address": "nyhetsbrev@kustbanken.se"
+      },
+      "subject": {
+        "text": "NYHET! Spara smartare i januari!!!"
+      },
       "receivedAt": "tor 08:00",
       "body": "Hej Alex! Nu kan du sätta upp automatiskt sparande direkt i appen. Läs mer om hur det fungerar på [vår webbplats](link:info).\n\nVi ber dig aldrig om lösenord eller koder via mejl.",
-      "links": [{ "id": "info", "href": "https://kustbanken.se/spara" }],
+      "links": [
+        {
+          "id": "info",
+          "href": "https://kustbanken.se/spara"
+        }
+      ],
       "attachments": [],
       "clues": [],
       "summary": "Versaler och utropstecken ser skumma ut, men avsändaren är kustbanken.se, länken går till kustbanken.se och mejlet ber inte om något. Ett skrikigt nyhetsbrev, men äkta."

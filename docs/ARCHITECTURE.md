@@ -194,6 +194,7 @@ interface ParsedEmail { email: Email; header: Part[]; body: Part[][]; attachment
 6. Ett `legit`-mejl har en avsändardomän som finns i `world.companies[].domain` eller en adress som finns i `world.contacts[].address`.
 7. Varken text eller domäner innehåller namn på verkliga varumärken från spärrlistan `BANNED_TERMS` i `schema.ts` (till exempel BankID, Skatteverket, PostNord, Swish, Klarna och de stora bankerna). Listan utökas vid behov.
 8. `toParts` lyckas för varje mejl.
+9. **Högst en krok per tre klickbara delar** (`PARTS_PER_CLUE = 3`): `antal krokar × 3 ≤ antal delar` (avsändare, ämne, meningar, länkar och bilagor). Med straffet −25 och träffpoängen +50 gör regeln att det aldrig lönar sig att flagga allt. Se ADR 0009. Om en nivå bryter mot regeln: lägg till vanliga meningar i stället för att ta bort äkta krokar.
 
 ## Poängregler
 Reglerna gäller per mejl. Konstanterna ligger i `scoring.ts`.
@@ -210,6 +211,7 @@ Reglerna gäller per mejl. Konstanterna ligger i `scoring.ts`.
 - `EmailResult.hits` innehåller alltid de flaggade varningstecknen, **även vid fel dom**. Feedbacken visar dem då under "Hittade tecken" med noten "Du hittade det här men gav ändå fel dom, så det gav inga poäng."
 - **Stjärnor per nivå**, där `andel = summa / maxsumma`: minst 0,9 ger 3 stjärnor, minst 0,7 ger 2 och minst 0,5 ger 1. Annars blir det 0. Nästa nivå låses upp vid minst 1 stjärna.
 - `ÖPPEN FRÅGA` (se SPEC): värdena justeras efter speltestet i T3.1. Om de ändras skrivs en ny ADR.
+- **Balansvakt:** `scoring.test.ts` spelar varje riktig nivå med tre lata strategier: allt som phishing, flagga allt plus allt som phishing, och allt som äkta. Alla tre ska ge 0 stjärnor, medan perfekt spel ska ge 3. Testet körs i CI och vaktar både poängvärdena och innehållet i M3.
 
 ```ts
 interface EmailResult {

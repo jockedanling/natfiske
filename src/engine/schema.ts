@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ParseError, toParts } from "./parts.ts";
+import { ParseError, allParts, toParts } from "./parts.ts";
 
 // ---------------------------------------------------------------------------
 // Schema: the single source of truth for content types (docs/ARCHITECTURE.md,
@@ -93,6 +93,8 @@ export interface Content {
 
 export const EMAILS_PER_LEVEL = 6;
 export const MIN_LEGIT_PER_LEVEL = 2;
+/** At most one clue per this many clickable parts (invariant 9, ADR 0009). */
+export const PARTS_PER_CLUE = 3;
 
 /** Real brands and agencies that must never appear (invariant 7). Extend as needed. */
 export const BANNED_TERMS = [
@@ -235,7 +237,13 @@ function checkEmail(
 
   // Invariant 8: the body parses into parts.
   try {
-    toParts(email);
+    const partCount = allParts(toParts(email)).length;
+    // Invariant 9: clues are sparse enough that flagging blindly never pays.
+    if (clueIds.length * PARTS_PER_CLUE > partCount) {
+      issues.push(
+        `${at}: ${clueIds.length} clues in ${partCount} clickable parts; at most one clue per ${PARTS_PER_CLUE} parts, so add ordinary sentences or remove a clue (invariant 9)`,
+      );
+    }
   } catch (error) {
     if (!(error instanceof ParseError)) throw error;
     issues.push(`${at}: ${error.message} (invariant 8)`);

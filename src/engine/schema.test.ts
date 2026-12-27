@@ -26,13 +26,18 @@ const world = (): World => ({
   ],
 });
 
+/** Ordinary sentences so the fixture respects invariant 9 (one clue per three parts). */
+const FILLER =
+  "\n\nVi har försökt leverera ditt paket. Det väntar på terminalen. Avgiften är 29 kr. Tack för att du väljer oss. Hälsningar, Fraktia";
+
 const phishing = (id: string): Email => ({
   id,
   verdict: "phishing",
   from: { name: "Fraktia", address: "info@fraktia-falsk.xyz", clue: "sender" },
   subject: { text: "Ditt paket" },
   receivedAt: "tis 09:14",
-  body: "Hej! [[Betala inom 24 timmar.|urgency]] Gå till [betalsidan](link:pay).",
+  // 12 clickable parts for 4 clues: exactly at the invariant 9 limit.
+  body: `Hej! [[Betala inom 24 timmar.|urgency]] Gå till [betalsidan](link:pay).${FILLER}`,
   links: [{ id: "pay", href: "https://betala.xyz/", clue: "link" }],
   attachments: [
     {
@@ -370,6 +375,20 @@ describe("validateContent", () => {
           "Hej! [[Betala inom 24 timmar.|urgency]] Gå till [betalsidan](link:pay). [[Oj";
       });
       expectIssue(issues, /unmatched marker.*\(invariant 8\)/);
+    });
+  });
+
+  describe("invariant 9: at most one clue per three parts", () => {
+    it("accepts exactly one clue per three parts", () => {
+      expect(issuesFor(world(), { "level-1.json": level(1) })).toEqual([]);
+    });
+
+    it("rejects an email with too many clues for its length", () => {
+      const issues = issuesForEmail((e) => {
+        e.body =
+          "Hej! [[Betala inom 24 timmar.|urgency]] Gå till [betalsidan](link:pay).";
+      });
+      expectIssue(issues, /4 clues in 7 clickable parts.*\(invariant 9\)/);
     });
   });
 
