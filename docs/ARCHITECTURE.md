@@ -273,7 +273,7 @@ Det finns ingen router (se ADR 0004). Skärmen styrs helt av `state.screen`, och
 - Det finns inga hemligheter, ingen autentisering och ingen persondata. Spelarens identitet är fiktiv och kommer från `world.json`.
 - **Spelet får inte kunna användas som phishingverktyg:** inga formulär, inga `<a href>` för mejllänkar (länkar är delar enligt "HTML-element"), inga verkliga varumärken (invariant 7) och ett tydligt meddelande om att allt är fiktivt (F1).
 - Innehållet renderas som text och aldrig som HTML (`dangerouslySetInnerHTML` är förbjudet), så HTML i JSON-filerna kan inte köras.
-- Det finns inga externa anrop. Typsnitten kommer från `@fontsource/*` och paketeras av Vite.
+- Det finns inga externa anrop. Typsnittet kommer från `@fontsource-variable/recursive` och paketeras av Vite.
 
 ## Miljöer och driftsättning
 | Miljö | Var | Hur det driftsätts | Konfiguration |
@@ -284,7 +284,7 @@ Det finns ingen router (se ADR 0004). Skärmen styrs helt av `state.screen`, och
 | Produktion | GitHub Pages, `https://jockedanling.github.io/natfiske/` | Samma workflow, med två jobb. **`check`** körs alltid: check, e2e och, bara på push till `main`, `actions/configure-pages` plus `actions/upload-pages-artifact` med `path: dist`. **`deploy`** körs med `needs: check`, `if: github.event_name == 'push' && github.ref == 'refs/heads/main'`, `environment: github-pages` och `actions/deploy-pages`. Det kräver `permissions: pages: write, id-token: write, contents: read`. | `base: '/natfiske/'` i `vite.config.ts`. Pages-källan sätts **en gång** till "GitHub Actions" med `gh api -X POST repos/jockedanling/natfiske/pages -f build_type=workflow` (fråga först). `gh` är inloggat som `jockedanling`. |
 
 ## Beroenden (fast lista; nya beroenden kräver att användaren frågas först)
-- **Körning:** `react`, `react-dom`, `zod`, `motion` och `@fontsource/*` (typsnitten väljs i T2.1).
+- **Körning:** `react`, `react-dom`, `zod`, `motion` och `@fontsource-variable/recursive` (valt i T2.1, se DESIGN.md).
 - **Utveckling:** `vite`, `@vitejs/plugin-react`, `typescript@~7.1`, `tailwindcss`, `@tailwindcss/vite`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `@playwright/test`, `oxlint`, `oxlint-tsgolint`, `prettier`, `@types/node` och `@types/react*`.
 - **Uppsättning:** Mappen är inte tom, och create-vite kan radera `docs/`. Kör därför `npm create vite@latest natfiske-tmp -- --template react-ts --no-interactive` i scratchpad-mappen, flytta filerna till projektmappen (utan att skriva över befintliga) och ta bort den tillfälliga mappen. Om `--no-interactive` inte finns kopierar du mallens filer för hand. Städa sedan bort `public/vite.svg`, innehållet i `src/index.css` (där bara `@import "tailwindcss";` och `@theme` ska vara kvar), `App.css`, `src/assets/`, standardinnehållet och default exports (utom i `*.config.ts`, där verktygen kräver det). Behåll mallens `typescript@~7.1` och oxlint (ADR 0008). `index.html` ska ha `lang="sv"` och `<title>Nätfiske</title>`.
 

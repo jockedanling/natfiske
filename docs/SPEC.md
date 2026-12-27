@@ -120,9 +120,9 @@ Phishing lurar människor för att de inte vet *var* de ska titta. Nätfiske tr�
 ### F12: Animationer och respons
 **Som** spelare **vill jag** se tydligt vad som händer när jag gör något **så att** spelet känns genomarbetat.
 **Acceptanskriterier:**
-- [ ] Animationer finns där spelaren gör något: när ett mejl öppnas, när en del flaggas, när en dom visas och när feedback visas.
-- [ ] Det finns ingen dekorativ rörelse som spelaren inte själv har startat, utom en enda inledande sekvens på startskärmen.
-- [ ] `prefers-reduced-motion: reduce` stänger av rörelser (en övertoning räcker).
+- [ ] Alla 10 rörelser i tabellen "Rörelse" i `docs/DESIGN.md` finns: hav, intro, öppna mejl, flagga, stämpel, avslöja krokar, "Du nappade!", poäng, flöte och nivåresultat.
+- [ ] Rörelse som spelaren inte själv har startat finns bara på två ställen: havets vågor och introsekvensen på startskärmen. Det ändrades 2026-12-27 efter användarens feedback om "mer spelkänsla … mer färger och animationer" (tillägg i ADR 0005).
+- [ ] `prefers-reduced-motion: reduce` gör vågorna statiska och ersätter all rörelse med en övertoning. Skakningen och den fallande kroken försvinner.
 
 ## Icke-funktionella krav
 | Id | Krav | Mätbart mål | Hur det verifieras |
@@ -164,3 +164,7 @@ Phishing lurar människor för att de inte vet *var* de ska titta. Nätfiske tr�
 | Spelvärld | `World` | De fiktiva företagen, kollegorna och spelarens identitet. |
 | Kända avsändare | `KnownSenders` | Panelen som visar spelvärldens riktiga domäner och adresser. |
 | Granskningspanel | `Inspector` | Panelen som visar detaljerna om den valda delen och har flaggknappen. |
+| Krok | (i gränssnittet för `Clue`) | Spelets ord för varningstecken, till exempel "Krok: Fel avsändardomän". Förklaringen använder alltid de riktiga begreppen (DESIGN.md). |
+| Nappa / "Du nappade!" | (`correct === false` och phishing) | Ett phishingmejl bedömdes som äkta. |
+| Flöte | (HUD) | Ett mejl i nivån som det visas i HUD:en, 6 per nivå. |
+| Farleden | `LevelSelect` | Nivåvalet, där varje nivå är en boj längs en farled. |

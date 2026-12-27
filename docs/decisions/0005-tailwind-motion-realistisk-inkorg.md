@@ -17,6 +17,8 @@ Projektet ska se genomarbetat ut för portfoliobesökare och ha polerade animati
 ## Beslut
 Tailwind 4 via `@tailwindcss/vite`, med tokens från `docs/DESIGN.md` i `@theme`. Motion (`motion/react`) används bara för rörelse som svarar på något spelaren gör, plus en enda inledande sekvens på startskärmen. Inkorgen och mejlvyn ska se ut som ett vanligt mejlprogram, och spelets identitet finns i ramen.
 
+**Tillägg 2026-12-27 (T2.1):** Efter speltestet sa användaren att spiken *"kändes tomt och för lite spelkänsla … väldigt formellt"* och bad om *"mer färger och animationer"*. Designplanen (`docs/DESIGN.md`, godkänd 2026-12-27) flyttar därför balansen mot mer spelkänsla: ett havstema i signalfärger, 10 animationer och ett undantag från regeln om att bara spelaren startar rörelse (havets vågor). Regeln om att inkorgen och mejlvyn ser ut som ett vanligt mejlprogram gäller fortfarande.
+
 ## Konsekvenser
 - **Positiva:** Realistisk träning och ändå ett eget utseende.
 - **Negativa:** Två visuella lägen som måste hållas isär i koden.
