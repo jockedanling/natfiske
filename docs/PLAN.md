@@ -14,7 +14,7 @@
   - Verifiera: `npm run format:check && npm run lint && npm run typecheck && npm run build`, och kontrollera rubriken och färgen manuellt i webbläsaren. Den manuella kontrollen täcks automatiskt av e2e-testet i T1.2.
   - Krav: N5
   - Beror på: –
-- [ ] **T1.2** Lägg till Vitest (konfiguration i `vite.config.ts`, miljön `node` som standard, `src/test/setup.ts` med jest-dom) och Playwright enligt raden "E2E" i ARCHITECTURE: projekten `desktop` och `mobile` samt `webServer` med preview. Lägg till de skript som AGENTS.md anger för T1.2. Skriv `src/smoke.test.ts`, ett test som alltid går igenom och som tas bort i T2.2, och `e2e/smoke.spec.ts`, som kontrollerar att rubriken "Nätfiske" syns, att den har Tailwind-färgen (`toHaveCSS('color', …)`) och att sidfoten finns.
+- [x] **T1.2** Lägg till Vitest (konfiguration i `vite.config.ts`, miljön `node` som standard, `src/test/setup.ts` med jest-dom) och Playwright enligt raden "E2E" i ARCHITECTURE: projekten `desktop` och `mobile` samt `webServer` med preview. Lägg till de skript som AGENTS.md anger för T1.2. Skriv `src/smoke.test.ts`, ett test som alltid går igenom och som tas bort i T2.2, och `e2e/smoke.spec.ts`, som kontrollerar att rubriken "Nätfiske" syns, att den har Tailwind-färgen (`toHaveCSS('color', …)`) och att sidfoten finns.
   - Klart när: båda testsviterna körs och går igenom lokalt.
   - Verifiera: `npm run check && npm run test:e2e`
   - Krav: N4, N5
@@ -150,3 +150,4 @@
 - **2026-12-25:** Kallstartstestet gav 4/5 och 35 frågor. Alla luckor är åtgärdade i dokumenten. Den viktigaste ändringen: en markerad fras är inte längre en egen del, eftersom det avslöjade svaret. Nu är hela meningen delen och frasen markeras bara i feedbacken (ARCHITECTURE, SPEC F4).
 - **2026-12-25:** Det andra kallstartstestet gav 4/5 och 24 frågor (1 som kunde blockera, 23 mindre). Alla är åtgärdade. Den viktigaste ändringen: meningsdelar är `<span role="button">`, eftersom en `<button>` inte bryts över flera rader (ARCHITECTURE "HTML-element", tillägg 2 i ADR 0002). Dessutom rättades ordningen för repo, Pages och push i T1.3, CI:s två jobb beskrevs och en regel för vilket dokument som gäller vid motsägelser lades till i AGENTS.
 - **2026-12-27:** T1.1 är klar. Vites mall levererade TypeScript 7.1 och oxlint, och användaren valde att följa den (ADR 0008 ersätter delar av 0001). Användaren bekräftade licensen MIT med namnet Joakim Danling och repot `jockedanling/natfiske`.
+- **2026-12-27:** T1.2 är klar. Playwrights WebKit fungerar inte på macOS 14 (utvecklingsmaskinen), så `mobile` kör där i Chromium med iPhone-emulering. Riktig WebKit körs bara i CI (ARCHITECTURE, raden "E2E").
