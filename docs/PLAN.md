@@ -19,7 +19,7 @@
   - Verifiera: `npm run check && npm run test:e2e`
   - Krav: N4, N5
   - Beror på: T1.1
-- [ ] **T1.3** 👤 Skriv `.github/workflows/ci.yml` enligt raderna "CI" och "Produktion" i ARCHITECTURE. **Fråga användaren en gång om alla tre stegen och gör dem i den här ordningen:** (1) skapa det publika repot **utan** push (`gh repo create jockedanling/natfiske --public --source . --remote origin`), (2) sätt Pages-källan till "GitHub Actions" (`gh api`-kommandot i ARCHITECTURE), (3) `git push -u origin main`. Med den ordningen är Pages redan konfigurerat när deploy-jobbet körs första gången.
+- [x] **T1.3** 👤 Skriv `.github/workflows/ci.yml` enligt raderna "CI" och "Produktion" i ARCHITECTURE. **Fråga användaren en gång om alla tre stegen och gör dem i den här ordningen:** (1) skapa det publika repot **utan** push (`gh repo create jockedanling/natfiske --public --source . --remote origin`), (2) sätt Pages-källan till "GitHub Actions" (`gh api`-kommandot i ARCHITECTURE), (3) `git push -u origin main`. Med den ordningen är Pages redan konfigurerat när deploy-jobbet körs första gången.
   - Klart när: CI är grönt på `main` och live-URL:en visar sidan.
   - Verifiera: `gh run list --limit 1` visar success, och `curl -sI https://jockedanling.github.io/natfiske/` ger 200.
   - Krav: N5
@@ -151,3 +151,4 @@
 - **2026-12-25:** Det andra kallstartstestet gav 4/5 och 24 frågor (1 som kunde blockera, 23 mindre). Alla är åtgärdade. Den viktigaste ändringen: meningsdelar är `<span role="button">`, eftersom en `<button>` inte bryts över flera rader (ARCHITECTURE "HTML-element", tillägg 2 i ADR 0002). Dessutom rättades ordningen för repo, Pages och push i T1.3, CI:s två jobb beskrevs och en regel för vilket dokument som gäller vid motsägelser lades till i AGENTS.
 - **2026-12-27:** T1.1 är klar. Vites mall levererade TypeScript 7.1 och oxlint, och användaren valde att följa den (ADR 0008 ersätter delar av 0001). Användaren bekräftade licensen MIT med namnet Joakim Danling och repot `jockedanling/natfiske`.
 - **2026-12-27:** T1.2 är klar. Playwrights WebKit fungerar inte på macOS 14 (utvecklingsmaskinen), så `mobile` kör där i Chromium med iPhone-emulering. Riktig WebKit körs bara i CI (ARCHITECTURE, raden "E2E").
+- **2026-12-27:** T1.3 är klar. Repot `jockedanling/natfiske` är skapat (publikt), Pages-källan är "GitHub Actions" och första CI-körningen var grön på 66 s, med e2e på riktig WebKit. Live-adressen `https://jockedanling.github.io/natfiske/` svarar 200.
