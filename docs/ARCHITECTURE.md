@@ -54,7 +54,7 @@ flowchart LR
 - **Beror på:** `scoring.ts` och `progress.ts` (bara de rena hjälpfunktionerna `isUnlocked`).
 
 ### Framsteg (`src/engine/progress.ts`)
-- **Ansvar:** `loadProgress(storage)`, `saveLevelResult(storage, progress, result)`, `resetProgress(storage)` och den rena funktionen `isUnlocked(progress, levels, levelId)`. `storage` är ett gränssnitt med `getItem` och `setItem`, så att testerna kan använda en låtsaslagring.
+- **Ansvar:** `loadProgress(storage)`, `saveLevelResult(storage, progress, result)`, `resetProgress(storage)` och de rena funktionerna `mergeLevelResult(progress, result)`, `emptyProgress()` och `isUnlocked(progress, levels, levelId)`. `storage` är gränssnittet `ProgressStorage` (`getItem` och `setItem`) eller `undefined`. Motorn rör aldrig `window`. `App` skickar in `window.localStorage` och läser den inom `try`, eftersom själva åtkomsten kan kasta fel i Safari. Testerna använder en låtsaslagring.
 - **Ansvarar INTE för:** poängberäkning.
 - **Beror på:** `zod` (validerar sparad data).
 

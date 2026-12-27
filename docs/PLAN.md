@@ -59,7 +59,7 @@
   - Verifiera: `npm test -- scoring`
   - Krav: F7, F9
   - Beror på: T2.3
-- [ ] **T2.5** Skriv `src/engine/progress.ts` med tester mot en låtsaslagring: läsa in, spara bara bättre resultat, nollställa, trasig JSON, fel version och lagring som kastar fel samt `isUnlocked`.
+- [x] **T2.5** Skriv `src/engine/progress.ts` med tester mot en låtsaslagring: läsa in, spara bara bättre resultat, nollställa, trasig JSON, fel version och lagring som kastar fel samt `isUnlocked`.
   - Klart när: Alla fall i "Tillstånd och persistens" har ett test.
   - Verifiera: `npm test -- progress`
   - Krav: F2, F10
@@ -158,3 +158,4 @@
 - **2026-12-27:** T2.2 är klar. `schema.ts` kontrollerar invariant 1–7, och 27 tester har ett trasigt exempel per regel. Ett mutationstest bekräftade att testerna går sönder när en invariant stängs av. **Invariant 8 (`toParts` lyckas) läggs till i T2.3**, eftersom parsern inte fanns än. `world.json` har spelaren Alex Lind på Fjällgren AB, 3 kollegor och 6 fiktiva företag (Kustbanken, Legimo, Skattekontoret, Fraktia, Streamly och Fjällgren). `level-1.json` har 6 exempelmejl (4 phishing och 2 äkta, varav ett skrikigt nyhetsbrev) som ersätts i M3. `src/smoke.test.ts` är borttagen.
 - **2026-12-27:** T2.3 är klar. `toParts` gör om stycket till en sträng där länkar är platshållare, klipper vid meningsslut (utom efter `SWEDISH_ABBREVIATIONS` och inuti fraser), radbrytningar och länkar, och varje bit blir en del. Kontraktet för `Part` fick två fält (ARCHITECTURE): `before` (mellanslag eller radbrytning före delen, så att gränssnittet slipper gissa) och `trailing` (skiljetecken direkt efter en länk, så att en ensam punkt inte blir en klickbar fälla för falsklarm). Invariant 8 finns nu i `validateContent`. Testerna är 29 för parsern och 29 för schemat (60 totalt med innehållstesterna). Mutationskontrollen var grön.
 - **2026-12-27:** T2.4 är klar. `scoring.ts` har `scoreEmail`, `scoreLevel` och `starsFor` (heltalsjämförelse, så att 21/30 ger exakt 2 stjärnor). Balansvakten mot riktigt innehåll hittade att strategin "flagga allt och allt som phishing" gav 1 stjärna på exempelnivån, eftersom krokarna satt för tätt. Det åtgärdades med **invariant 9** (högst en krok per tre delar, ADR 0009) och påfyllda exempelmejl. Poängvärdena är oförändrade och fortfarande en ÖPPEN FRÅGA till T3.1. Totalt 90 tester.
+- **2026-12-27:** T2.5 är klar. `progress.ts` med 25 tester täcker allt i "Tillstånd och persistens": tom lagring, trasig JSON, fel version eller form, omöjliga stjärnor, lagring som kastar fel vid läsning och skrivning (då lever framstegen kvar i minnet), att bästa poäng och stjärnor sparas som max var för sig, nollställning och `isUnlocked`. Mutationskontrollen var grön. Totalt 115 tester.
