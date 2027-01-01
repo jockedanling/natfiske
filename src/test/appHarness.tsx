@@ -36,7 +36,7 @@ export const renderApp = () =>
   render(<App content={content} storage={window.localStorage} />);
 // The pointer-events check walks every ancestor's computed style, which is
 // slow in jsdom. Real clickability is covered by the Playwright tests.
-export const user = userEvent.setup({ pointerEventsCheck: 0 });
+export const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
 
 export const clickButton = (name: string | RegExp) =>
   user.click(screen.getByRole("button", { name }));
