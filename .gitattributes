@@ -1,0 +1,2 @@
+# Prettier requires LF; without this, Windows checkouts get CRLF and `npm run check` fails.
+* text=auto eol=lf
