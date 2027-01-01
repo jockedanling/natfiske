@@ -9,19 +9,19 @@
       "verdict": "phishing",
       "from": {
         "name": "Fraktia Kundtjänst",
-        "address": "kundtjanst@fraktia-leverans.xyz",
+        "address": "kundtjanst@paket-info.xyz",
         "clue": "sender-domain"
       },
       "subject": {
-        "text": "Ditt paket väntar – tullavgift krävs"
+        "text": "Ditt paket är försenat"
       },
-      "receivedAt": "tis 09:14",
-      "body": "Hej! Vi har försökt leverera ditt paket med sändningsnummer 4471-0923-SE. Paketet kan inte lämnas ut förrän en tullavgift på 29 kr har betalats. [[Om avgiften inte betalas inom 24 timmar skickas paketet tillbaka till avsändaren.|urgency-24h]] Betala enkelt via [vår säkra betalsida](link:pay).\n\nDu kan också följa dina leveranser i appen. Tack för att du väljer Fraktia. Med vänliga hälsningar, Kundtjänst",
+      "receivedAt": "fre 09:14",
+      "body": "Hej!\n\nPaketet med sändningsnummer 4471-0923 har kommit till vår terminal i Umeå. Det väger 1,2 kg och är registrerat som ett brevpaket. [[För att vi ska kunna lämna ut det måste du först betala en tullavgift på 29 kr.|request-fee]]\n[Betala tullavgiften](link:pay)\n\nFraktsedeln finns i bilagan. Du hämtar paketet hos ditt vanliga ombud. Ta med legitimation när du hämtar det.\n\nHälsningar,\nFraktia",
       "links": [
         {
           "id": "pay",
-          "href": "https://fraktia.betala-tull.xyz/sv/29kr",
-          "clue": "link-mismatch"
+          "href": "https://tull-betalning.top/29kr",
+          "clue": "link-domain"
         }
       ],
       "attachments": [
@@ -37,28 +37,51 @@
           "id": "sender-domain",
           "category": "sender",
           "title": "Fel avsändardomän",
-          "explanation": "Fraktias riktiga adresser slutar på @fraktia.se. Ett tillägg som ”-leverans” och toppdomänen .xyz tyder på en falsk avsändare."
+          "explanation": "Namnet är Fraktia men adressen slutar på paket-info.xyz. Fraktias riktiga domän är fraktia.se. Titta på det som står efter @, inte på namnet."
         },
         {
-          "id": "urgency-24h",
-          "category": "urgency",
-          "title": "Falsk brådska",
-          "explanation": "Hot om att något händer inom 24 timmar ska få dig att agera innan du hinner tänka. Riktiga paketbolag ger dig tid."
+          "id": "request-fee",
+          "category": "request",
+          "title": "Oväntad avgift",
+          "explanation": "29 kr känns för lite för att bråka om, och det är själva knepet: bedragaren vill åt dina kortuppgifter. Kontrollera i Fraktias app om det verkligen finns något att betala."
         },
         {
-          "id": "link-mismatch",
+          "id": "link-domain",
           "category": "link",
-          "title": "Länken leder någon annanstans",
-          "explanation": "Länktexten säger ”vår säkra betalsida”, men adressen går till betala-tull.xyz, som inte är Fraktias domän."
+          "title": "Länken går till en främmande sajt",
+          "explanation": "Länken leder till tull-betalning.top, som inte har med Fraktia att göra. Skriv själv in fraktia.se i webbläsaren i stället för att klicka."
         },
         {
           "id": "double-extension",
           "category": "attachment",
-          "title": "Farlig bilaga",
-          "explanation": "Filen ser ut som en PDF men slutar på .exe, alltså ett program. Öppna aldrig bilagor med dubbel filändelse."
+          "title": "Program förklätt till PDF",
+          "explanation": "Det är den sista filändelsen som gäller, och här är den .exe. Det är alltså ett program, inte en fraktsedel. Öppna inte filen, utan radera mejlet."
         }
       ],
-      "summary": "Ett klassiskt paketbedrägeri: liten avgift, kort tidsfrist och en betalsida på en främmande domän. Gå alltid in via Fraktias egen app eller fraktia.se i stället för att klicka i mejlet."
+      "summary": "Ett paketbedrägeri där den lilla summan ska få dig att betala utan att tänka efter. Väntar du på ett paket kan du följa det i Fraktias app eller på fraktia.se."
+    },
+    {
+      "id": "l1-maria-fika",
+      "verdict": "legit",
+      "from": {
+        "name": "Maria Holm",
+        "address": "maria.holm@fjallgren.se"
+      },
+      "subject": {
+        "text": "Fika i morgon kl. 15"
+      },
+      "receivedAt": "tor 13:20",
+      "body": "Hej Alex!\n\nBokslutet är äntligen klart, så i morgon bjuder jag avdelningen på fika kl. 15. Vi ses i köket på plan 2. Säg till före lunch om du är allergisk mot något, så hinner jag handla rätt.\n\nJag har också gjort ett fikaschema för våren. Det ligger i bilagan.\n\n/Maria",
+      "links": [],
+      "attachments": [
+        {
+          "id": "schema",
+          "filename": "fikaschema-varen.pdf",
+          "size": "112 kB"
+        }
+      ],
+      "clues": [],
+      "summary": "Ett vanligt mejl från din chef. Adressen finns bland dina kända avsändare, och bilagan är en PDF som hör ihop med det hon skriver om."
     },
     {
       "id": "l1-kustbanken-sparrat",
@@ -69,15 +92,16 @@
         "clue": "sender-domain"
       },
       "subject": {
-        "text": "Viktigt: ditt konto har spärrats"
+        "text": "Ditt kort är spärrat – agera i dag",
+        "clue": "urgent-subject"
       },
-      "receivedAt": "mån 22:47",
-      "body": "Bästa kund. Vi har upptäckt ovanlig aktivitet på ditt konto. [[Kontot har därför spärrats och stängs permanent i dag.|urgency-closed]] För att häva spärren behöver vi bekräfta din identitet. [[Logga in och ange ditt personnummer och kortnummer.|request-details]] [Häv spärren här](link:login)\n\nDet tar bara några minuter. Tack för att du hjälper oss att skydda ditt konto.\n\nMed vänliga hälsningar,\nKustbanken Säkerhet",
+      "receivedAt": "tor 06:47",
+      "body": "Hej!\n\nVi upptäckte ett ovanligt köp med ditt kort i går kväll. Köpet gjordes i en elektronikbutik och var på 4 990 kr. Vi har stoppat betalningen, så inga pengar har dragits.\n\n[[Svara med ditt kortnummer och din pinkod så häver vi spärren.|request-codes]]\n[Häv spärren på webben](link:unlock)\n\nKortet går att använda igen så fort spärren är borta. Du får en bekräftelse när det är klart.\n\nHälsningar,\nKustbanken Säkerhet",
       "links": [
         {
-          "id": "login",
-          "href": "https://kustbanken-konto.com/verifiera",
-          "clue": "link-domain"
+          "id": "unlock",
+          "href": "https://konto-verifiering.top/kustbanken",
+          "clue": "link-path"
         }
       ],
       "attachments": [],
@@ -85,73 +109,29 @@
         {
           "id": "sender-domain",
           "category": "sender",
-          "title": "Fel avsändardomän",
-          "explanation": "Kustbanken skickar bara från @kustbanken.se. Domänen kustbanken-konto.com hör inte till banken."
+          "title": "Domän med tillägg",
+          "explanation": "Kustbankens domän är kustbanken.se. Adressen kustbanken-konto.com är en helt annan domän som vem som helst kan ha registrerat. Jämför med ”Kända avsändare” när ett namn nästan stämmer."
         },
         {
-          "id": "urgency-closed",
+          "id": "urgent-subject",
           "category": "urgency",
-          "title": "Hot om stängt konto",
-          "explanation": "”Stängs permanent i dag” är ett vanligt sätt att stressa dig. En riktig spärr hävs genom att du kontaktar banken själv."
+          "title": "Brådska i ämnesraden",
+          "explanation": "”Agera i dag” ska få dig att handla innan du hinner tänka. Stanna upp och kontrollera i bankens app om kortet verkligen är spärrat."
         },
         {
-          "id": "request-details",
+          "id": "request-codes",
           "category": "request",
-          "title": "Ber om känsliga uppgifter",
-          "explanation": "En bank ber aldrig om personnummer och kortnummer via mejl."
+          "title": "Ber om kortnummer och pinkod",
+          "explanation": "Banken behöver aldrig din pinkod, varken i mejl eller på telefon. Lämna aldrig ut den, oavsett vem som frågar."
         },
         {
-          "id": "link-domain",
+          "id": "link-path",
           "category": "link",
-          "title": "Länken går till fel domän",
-          "explanation": "Länken leder till kustbanken-konto.com, inte till kustbanken.se."
+          "title": "Bankens namn på fel plats",
+          "explanation": "Adressen börjar med konto-verifiering.top, och det är dit du kommer. Att det står ”kustbanken” efter snedstrecket betyder ingenting. Gå till banken genom appen eller ditt eget bokmärke."
         }
       ],
-      "summary": "Ett falskt säkerhetsmejl från ”banken”. Ring banken på numret på deras webbplats eller logga in via appen om du är osäker."
-    },
-    {
-      "id": "l1-vinstlotteriet",
-      "verdict": "phishing",
-      "from": {
-        "name": "Vinstlotteriet",
-        "address": "vinst@lotto-vinnare.top",
-        "clue": "sender-domain"
-      },
-      "subject": {
-        "text": "Grattis, du har vunnit 2 500 000 kr",
-        "clue": "too-good"
-      },
-      "receivedAt": "sön 11:02",
-      "body": "Hej vinnare! Du har blivit utvald som en av våra lyckliga vinnare i årets stora dragning. Vinsten betalas ut direkt till ditt konto. [[För att få ut vinsten måste du först betala en hanteringsavgift på 495 kr.|request-fee]] Avgiften täcker administration.\n\n[[Svara inom 48 timmar, annars går vinsten till nästa person.|urgency-48h]] Vi ser fram emot ditt svar. Grattis än en gång!\n\nMed vänliga hälsningar,\nVinstlotteriet",
-      "links": [],
-      "attachments": [],
-      "clues": [
-        {
-          "id": "sender-domain",
-          "category": "sender",
-          "title": "Okänd avsändare",
-          "explanation": "Du har aldrig hört talas om Vinstlotteriet, och domänen lotto-vinnare.top är inte ett riktigt lotteri."
-        },
-        {
-          "id": "too-good",
-          "category": "context",
-          "title": "För bra för att vara sant",
-          "explanation": "Du kan inte vinna i ett lotteri du aldrig har spelat på."
-        },
-        {
-          "id": "request-fee",
-          "category": "request",
-          "title": "Avgift för att få en vinst",
-          "explanation": "Riktiga vinster kostar ingenting att få ut. En avgift i förväg är kärnan i bedrägeriet."
-        },
-        {
-          "id": "urgency-48h",
-          "category": "urgency",
-          "title": "Kort tidsfrist",
-          "explanation": "Fristen på 48 timmar ska hindra dig från att fråga någon till råds."
-        }
-      ],
-      "summary": "En klassisk förskottsbluff. Har du inte deltagit, har du inte vunnit."
+      "summary": "Ett falskt säkerhetsmejl som skrämmer dig med ett köp du inte känner igen. Är du orolig för ditt kort öppnar du bankens app eller ringer numret på kortets baksida."
     },
     {
       "id": "l1-streamly-betalning",
@@ -164,7 +144,7 @@
       "subject": {
         "text": "Din betalning gick inte igenom"
       },
-      "receivedAt": "fre 07:30",
+      "receivedAt": "ons 07:30",
       "body": "[[Vi har försökt dra pengarna för ditt abonemang men betalning kunde inte genomföras.|language-errors]] Det gäller månadsavgiften för januari på 129 kr. Ibland beror det på att kortet har gått ut. Du byter kort på [Mitt konto](link:update).\n\n[[Gör du inget före midnatt raderas ditt konto och alla dina listor.|urgency-midnight]] När betalningen har gått igenom fortsätter allt som vanligt. Du behöver inte installera om appen.\n\nHälsningar,\nStreamly",
       "links": [
         {
@@ -203,23 +183,6 @@
       "summary": "Ett falskt betalningsmejl som vill åt dina kortuppgifter. Öppna Streamly som du brukar. Om något är fel med betalningen syns det där."
     },
     {
-      "id": "l1-maria-fika",
-      "verdict": "legit",
-      "from": {
-        "name": "Maria Holm",
-        "address": "maria.holm@fjallgren.se"
-      },
-      "subject": {
-        "text": "Fika på fredag?"
-      },
-      "receivedAt": "ons 13:20",
-      "body": "Hej Alex! Jag tänkte bjuda avdelningen på fika på fredag kl. 15 för att fira att bokslutet är klart. Säg till om du har någon allergi så fixar jag det.\n\n/Maria",
-      "links": [],
-      "attachments": [],
-      "clues": [],
-      "summary": "Ett vanligt mejl från din chef, från hennes riktiga adress, utan länkar, bilagor eller krav. Det finns inget att reagera på."
-    },
-    {
       "id": "l1-kustbanken-nyhetsbrev",
       "verdict": "legit",
       "from": {
@@ -229,17 +192,61 @@
       "subject": {
         "text": "NYHET! Spara smartare i januari!!!"
       },
-      "receivedAt": "tor 08:00",
-      "body": "Hej Alex! Nu kan du sätta upp automatiskt sparande direkt i appen. Läs mer om hur det fungerar på [vår webbplats](link:info).\n\nVi ber dig aldrig om lösenord eller koder via mejl.",
+      "receivedAt": "tis 08:00",
+      "body": "Hej Alex!\n\nNU är det ENKELT att spara! Välj ett belopp i appen så flyttar vi det till ditt sparkonto varje månad. Du kan ändra eller pausa när du vill.\n\nVi har samlat våra bästa råd på [kustbanken.se/spara](link:tips).\n\nVi ber dig aldrig om koder eller kortnummer i mejl.\n\nHälsningar,\nKustbanken",
       "links": [
         {
-          "id": "info",
+          "id": "tips",
           "href": "https://kustbanken.se/spara"
         }
       ],
       "attachments": [],
       "clues": [],
-      "summary": "Versaler och utropstecken ser skumma ut, men avsändaren är kustbanken.se, länken går till kustbanken.se och mejlet ber inte om något. Ett skrikigt nyhetsbrev, men äkta."
+      "summary": "Versalerna och utropstecknen ser skumma ut, men avsändaren och länken hör båda till kustbanken.se och mejlet ber inte om några uppgifter. Ett skrikigt nyhetsbrev, men äkta."
+    },
+    {
+      "id": "l1-vinstlotteriet-vinst",
+      "verdict": "phishing",
+      "from": {
+        "name": "Vinstlotteriet",
+        "address": "vinst@vinst-utbetalning.top",
+        "clue": "unknown-sender"
+      },
+      "subject": {
+        "text": "Grattis, du har vunnit 2 500 000 kr!",
+        "clue": "too-good"
+      },
+      "receivedAt": "mån 11:02",
+      "body": "Hej!\n\nDet här är ett meddelande från januaridragningen. Dragningen gjordes söndag 3 januari. Den här gången blev det tio vinnare.\n\n[[Innan vi kan betala ut pengarna behöver du föra över en avgift på 495 kr.|request-fee]] Utbetalningen tar sedan tre bankdagar. [[Berätta inte för någon om vinsten innan pengarna har kommit fram.|secrecy]] Du får ett kvitto när allt är klart.\n\nHälsningar,\nVinstlotteriet",
+      "links": [],
+      "attachments": [],
+      "clues": [
+        {
+          "id": "unknown-sender",
+          "category": "sender",
+          "title": "Okänd avsändare",
+          "explanation": "Vinstlotteriet finns inte bland dina kända avsändare, och adressen vinst-utbetalning.top säger inte vem som står bakom. Sök upp företaget på egen hand innan du tror på det."
+        },
+        {
+          "id": "too-good",
+          "category": "context",
+          "title": "För bra för att vara sant",
+          "explanation": "Du kan inte vinna i ett lotteri som du inte har deltagit i. Fråga dig alltid om du själv har köpt en lott eller anmält dig."
+        },
+        {
+          "id": "request-fee",
+          "category": "request",
+          "title": "Betala för att få pengar",
+          "explanation": "En riktig vinnare behöver inte betala för att få sin vinst. Ska du betala först är det pengarna du skickar som bedragaren vill ha."
+        },
+        {
+          "id": "secrecy",
+          "category": "context",
+          "title": "Uppmaning att hålla tyst",
+          "explanation": "Bedragaren vill inte att du pratar med någon som kan genomskåda det här. Gör tvärtom och fråga en vän eller kollega."
+        }
+      ],
+      "summary": "Ett förskottsbedrägeri: du betalar en avgift för pengar som inte finns. Har du inte köpt en lott har du inte vunnit. Svara inte och betala ingenting."
     }
   ]
 }

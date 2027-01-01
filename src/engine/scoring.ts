@@ -1,8 +1,8 @@
 import { allParts, toParts } from "./parts.ts";
 import type { Email, Level, Verdict } from "./schema.ts";
 
-// Scoring rules: docs/ARCHITECTURE.md, "Poängregler". The values are an open
-// question until the T3.1 playtest; change them only together with an ADR.
+// Scoring rules: docs/ARCHITECTURE.md, "Poängregler". The values were
+// settled in T3.1; change them only together with an ADR.
 
 export const POINTS_CORRECT_VERDICT = 100;
 export const POINTS_PER_HIT = 50;

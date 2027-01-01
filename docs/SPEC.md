@@ -145,7 +145,7 @@ Phishing lurar människor för att de inte vet *var* de ska titta. Nätfiske tr�
 - `ANTAGANDE:` GitHub Pages och Googles Safe Browsing flaggar inte sajten, eftersom den inte har några formulär, inga verkliga varumärken, inga länkar som går att följa och tydligt säger att den är ett spel. Om sajten ändå flaggas: lägg till en tydligare banderoll och kontakta GitHub, och skriv en ADR om eventuell flytt.
 
 ## Öppna frågor
-- `ÖPPEN FRÅGA:` Är poängvärdena (+100, +50, −25) och stjärngränserna (90/70/50 %) balanserade? **Påverkar:** F7, F9. **Tillfälligt beslut:** värdena i ARCHITECTURE.md används och utvärderas när användaren speltestar nivå 1 (T3.1).
+- **Avgjort 2027-01-01 (T3.1):** Poängvärdena (+100, +50, −25) och stjärngränserna (90/70/50 %) behålls. Rätt domar utan flaggor ger inga stjärnor på nivå 1, men två hittade krokar räcker för den första.
 - **Avgjort 2026-12-27 (T1.5):** Hela meningen är den del man flaggar. Användaren speltestade spiken och tyckte att det kändes rättvist. Den markerade frasen visas bara i feedbacken (ARCHITECTURE, "Syntax i brödtexten").
 
 ## Ordlista

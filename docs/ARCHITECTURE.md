@@ -188,7 +188,7 @@ interface ParsedEmail { email: Email; header: Part[]; body: Part[][]; attachment
 - **Statusfält:** Det visas när en länkdel har hover (bara när `(hover: hover)` gäller) och när den har tangentbordsfokus (`:focus-visible`), som i en webbläsare.
 
 ### Invarianter (kontrolleras av `validateContent`)
-1. `Email.id`, `Level.id` och `Level.order` är unika i hela spelet, och `order` går i följd från 1. Kravet på **exakt 4 nivåer** (konstanten `LEVEL_COUNT`) läggs till i T3.4. Innan dess innehåller M2 bara exempelnivån.
+1. `Email.id`, `Level.id` och `Level.order` är unika i hela spelet, och `order` går i följd från 1. Kravet på **exakt 4 nivåer** (konstanten `LEVEL_COUNT`) läggs till i T3.4. Innan dess läggs nivåerna till en i taget.
 2. Varje nivå har exakt 6 mejl, varav minst 2 med `verdict: 'legit'`.
 3. Ett `phishing`-mejl har minst 1 varningstecken, och ett `legit`-mejl har 0.
 4. Varje `Clue.id` refereras **exakt en gång** i samma mejl, från `from`, `subject`, en markerad fras, `links[]` eller `attachments[]`. Varje referens pekar på ett tecken som finns. Markerade fraser (`[[…|id]]`) får bara finnas i phishingmejl, och id:t i en markerad fras är obligatoriskt.
@@ -212,7 +212,7 @@ Reglerna gäller per mejl. Konstanterna ligger i `scoring.ts`.
 - Ett phishingmejl som bedöms som äkta ger 0 poäng för domen och inga träffpoäng. Feedbacken säger "Du blev lurad".
 - `EmailResult.hits` innehåller alltid de flaggade varningstecknen, **även vid fel dom**. Feedbacken visar dem då under "Hittade tecken" med noten "Du hittade det här men gav ändå fel dom, så det gav inga poäng."
 - **Stjärnor per nivå**, där `andel = summa / maxsumma`: minst 0,9 ger 3 stjärnor, minst 0,7 ger 2 och minst 0,5 ger 1. Annars blir det 0. Nästa nivå låses upp vid minst 1 stjärna.
-- `ÖPPEN FRÅGA` (se SPEC): värdena justeras efter speltestet i T3.1. Om de ändras skrivs en ny ADR.
+- Värdena är fastställda i T3.1 (se SPEC, "Öppna frågor"). Om de ändras skrivs en ny ADR.
 - **Balansvakt:** `scoring.test.ts` spelar varje riktig nivå med tre lata strategier: allt som phishing, flagga allt plus allt som phishing, och allt som äkta. Alla tre ska ge 0 stjärnor, medan perfekt spel ska ge 3. Testet körs i CI och vaktar både poängvärdena och innehållet i M3.
 
 ```ts

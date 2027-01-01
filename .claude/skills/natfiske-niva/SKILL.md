@@ -50,7 +50,7 @@ Välj mönster efter nivåns tema i ARCHITECTURE. Alla namn kommer från `world.
 | Upprepade inloggningsförfrågningar | "Godkänn för att få slut på notiserna" | Legimo, "Jonas Berg" | `request`, `context` | 4 |
 
 ### Förfalskade domäner, från lätt till svårt
-1. Främmande domän eller ovanlig toppdomän: `lotto-vinnare.top`.
+1. Främmande domän eller ovanlig toppdomän: `vinst-utbetalning.top`.
 2. Rätt namn med tillägg: `kustbanken-konto.com`.
 3. Rätt namn med fel toppdomän: `fraktia.com`.
 4. Rätt namn som underdomän. Det är den sista delen som räknas: `skattekontoret.se.aterbaring.com`.

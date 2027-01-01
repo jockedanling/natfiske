@@ -32,12 +32,10 @@ test("selecting a link shows its real address and never navigates", async ({
 }) => {
   await openFraktia(page, isMobile);
   const url = page.url();
-  const link = page.getByRole("button", { name: "vår säkra betalsida" });
+  const link = page.getByRole("button", { name: "Betala tullavgiften" });
   await press(link, isMobile);
 
-  const address = inspector(page).getByText(
-    "https://fraktia.betala-tull.xyz/sv/29kr",
-  );
+  const address = inspector(page).getByText("https://tull-betalning.top/29kr");
   await expect(address).toBeVisible();
   expect(page.url()).toBe(url);
   await expect(page.locator("a[href]")).toHaveCount(0);
@@ -54,7 +52,7 @@ test("flags count towards the verdict, which locks the email", async ({
   const email = page.getByRole("article", { name: "Mejl" });
   const sender = email.getByRole("button", { name: "Fraktia Kundtjänst" });
   const harmless = email.getByRole("button", {
-    name: "Tack för att du väljer Fraktia.",
+    name: "Ta med legitimation när du hämtar det.",
   });
   const flag = inspector(page).getByRole("button", {
     name: "Flagga som misstänkt",
@@ -76,7 +74,7 @@ test("flags count towards the verdict, which locks the email", async ({
   await expect(feedback(page).getByText("Krokar du hittade (1)")).toBeVisible();
   await expect(feedback(page).getByText("Krokar du missade (3)")).toBeVisible();
   await expect(feedback(page).getByText("Falsklarm (1)")).toBeVisible();
-  await expect(email.locator("mark")).toHaveText(/^Om avgiften inte betalas/);
+  await expect(email.locator("mark")).toHaveText(/^För att vi ska kunna/);
   await expect(email.getByText("(krok du missade)")).toHaveCount(3);
   await expect(email.getByRole("button", { name: "Det är äkta" })).toBeHidden();
 
@@ -143,11 +141,11 @@ test("the status bar shows a link's address on hover and keyboard focus", async 
 }) => {
   test.skip(isMobile, "touch devices have no hover");
   await openFraktia(page, isMobile);
-  const link = page.getByRole("button", { name: "vår säkra betalsida" });
+  const link = page.getByRole("button", { name: "Betala tullavgiften" });
   const status = page.getByRole("status", { name: "Länkadress" });
 
   await link.hover();
-  await expect(status).toHaveText("https://fraktia.betala-tull.xyz/sv/29kr");
+  await expect(status).toHaveText("https://tull-betalning.top/29kr");
   await page.mouse.move(0, 0);
   await expect(status).toBeHidden();
 
