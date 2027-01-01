@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import world from "../src/content/world.json" with { type: "json" };
 
 const press = async (locator: Locator, isMobile: boolean) => {
   if (isMobile) await locator.tap();
@@ -177,4 +178,38 @@ test("the bottom sheet never covers the selected part, and nothing overflows at 
     "document.documentElement.scrollWidth - document.documentElement.clientWidth",
   );
   expect(overflow).toBe(0);
+});
+
+test("known senders lists the whole game world, also while reading an email", async ({
+  page,
+  isMobile,
+}) => {
+  await startGame(page, isMobile);
+  await expect(
+    page.getByText(world.player.name, { exact: true }),
+  ).toBeVisible();
+  const trigger = page.getByRole("button", { name: "Kända avsändare" });
+  const dialog = page.getByRole("dialog", { name: "Kända avsändare" });
+
+  await press(trigger, isMobile);
+  for (const { name, domain } of world.companies) {
+    await expect(
+      dialog.getByRole("listitem").filter({ hasText: name }).getByText(domain),
+    ).toBeVisible();
+  }
+  for (const { address } of world.contacts) {
+    await expect(dialog.getByText(address)).toBeVisible();
+  }
+  await press(dialog.getByRole("button", { name: "Stäng" }), isMobile);
+  await expect(dialog).toBeHidden();
+
+  await press(
+    inbox(page).getByRole("button", { name: /Fraktia Kundtjänst/ }),
+    isMobile,
+  );
+  await press(trigger, isMobile);
+  await expect(dialog.getByText("fraktia.se", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole("article", { name: "Mejl" })).toBeVisible();
 });

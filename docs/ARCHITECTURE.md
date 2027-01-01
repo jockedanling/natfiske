@@ -63,7 +63,7 @@ flowchart LR
 - **Plats för test:** `src/content/content.test.ts` validerar det riktiga innehållet, vilket uppfyller N6.
 
 ### Gränssnitt (`src/ui`)
-- **Ansvar:** Skärmarna `StartScreen`, `LevelSelect`, `Inbox`, `EmailView`, `Inspector`, `StatusBar`, `Feedback`, `LevelResult` och `KnownSenders`, samt delarna `Hud`, `Waves`, `Footer`, `GameButton`, `ConfirmButton`, `Stars`, `PartButton` och `ErrorBoundary`. `App` får `content` och `storage` som props från `main.tsx`, så att tester kan skicka in egna. Komponenterna läser state och props och skickar åtgärder.
+- **Ansvar:** Skärmarna `StartScreen`, `LevelSelect`, `Inbox`, `EmailView`, `Inspector`, `StatusBar`, `Feedback`, `LevelResult` och `KnownSenders`, samt delarna `MailToolbar`, `Hud`, `Waves`, `Footer`, `GameButton`, `ConfirmButton`, `Stars`, `PartButton` och `ErrorBoundary`. `App` får `content` och `storage` som props från `main.tsx`, så att tester kan skicka in egna. Komponenterna läser state och props och skickar åtgärder.
 - **Ansvarar INTE för:** spelregler. Ingen poäng räknas i komponenterna.
 - **Visuell regel:** **Inkorgen och mejlvyn ska se ut som ett vanligt mejlprogram**, så att träningen blir realistisk. Spelets egen identitet med färger, typsnitt och rörelse hör hemma i *ramen*: start, nivåval, feedback och resultat. Detaljerna står i `docs/DESIGN.md` (T2.1).
 - **Beror på:** `motion/react` och Tailwind.

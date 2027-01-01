@@ -19,6 +19,7 @@ import { Inbox } from "./ui/Inbox.tsx";
 import { Inspector } from "./ui/Inspector.tsx";
 import { LevelResult } from "./ui/LevelResult.tsx";
 import { LevelSelect } from "./ui/LevelSelect.tsx";
+import { MailToolbar } from "./ui/MailToolbar.tsx";
 import { StartScreen } from "./ui/StartScreen.tsx";
 import { Waves } from "./ui/Waves.tsx";
 
@@ -114,6 +115,7 @@ export function App({ content, storage }: AppProps) {
     return (
       <div className="flex flex-col gap-4 md:flex-row md:items-start">
         <div className="min-w-0 flex-1 overflow-clip rounded-[10px] bg-white font-mail text-black lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+          <MailToolbar world={content.world} />
           <div
             className={`lg:border-r lg:border-slate-200 ${email ? "hidden lg:block" : ""}`}
           >

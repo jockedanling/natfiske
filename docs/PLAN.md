@@ -79,7 +79,7 @@
   - Verifiera: `npm run check && npm run test:e2e`
   - Krav: F1, F2, F8, F9, F10
   - Beror på: T2.7
-- [ ] **T2.9** Bygg panelen `KnownSenders` och visa spelarens identitet i inkorgen.
+- [x] **T2.9** Bygg panelen `KnownSenders` och visa spelarens identitet i inkorgen.
   - Klart när: Panelen öppnas från inkorgen och listar allt som finns i `world.json`.
   - Verifiera: `npm run test:e2e`, där ett test öppnar panelen och hittar en företagsdomän.
   - Krav: F11
@@ -162,3 +162,4 @@
 - **2027-01-01:** T2.6 är klar. `gameReducer.ts` med 22 tester spelar en hel nivå utan DOM och täcker felvägarna: flaggning och ny dom efter domen, okända id:n och låsta nivåer. Åtgärder som inte gäller i det aktuella läget ger tillbaka samma state-objekt. Två preciseringar står i ARCHITECTURE: man kan byta mejl direkt från ett öppet mejl, och `backToInbox` gäller bara mejl utan dom. Mutationskontrollen var grön. Totalt 137 tester. `.gitattributes` med LF lades till, eftersom `npm run check` annars stoppar på Windows.
 - **2027-01-01:** T2.7 är klar. Inkorgen, mejlvyn, Inspector, statusfältet, HUD:en och havet (stillastående till T4.1) ligger ovanpå motorn, med färger och typsnitt från DESIGN. `src/spike/` är borttagen. Från 1024 px syns inkorgslistan bredvid mejlet, och under 768 px är Inspector ett bottenark som aldrig täcker den valda delen. Tillfälligt till T2.8: spelet öppnas direkt i nivå 1, och `Feedback` och `LevelResult` är minimala (dom, poäng och sammanfattning, men inte hittade och missade krokar). Kvar till T4.2: arket kan täcka domknapparna tills man scrollar eller stänger det. E2e går igenom i Chromium och WebKit på Windows.
 - **2027-01-01:** T2.8 är klar. Startskärmen, farleden, full feedback (hittade och missade krokar, falsklarm och markerad fras i mejlet), nivåresultatet, sparade framsteg, nollställning med bekräftelse och en Error Boundary finns. `App` tar emot `content` och `storage` som props, så att upplåsningen testas med en nivå 2 som bara finns i `src/test/appHarness.tsx`. Ny spelare går direkt från start till nivå 1, och den som har sparade framsteg kommer till nivåvalet. Tillagt utöver skisserna: "Avsluta nivån" i HUD:en, som frågar först om något mejl är bedömt. **Att ta ställning till i T3.1:** rätt dom på alla 6 mejl men inga flaggor ger 600 av 1 350 p, alltså 0 stjärnor. Totalt 145 tester.
+- **2027-01-01:** T2.9 är klar. Överst i mejlprogrammet står spelarens namn, roll och arbetsplats (och adressen från 640 px) samt knappen "Kända avsändare". Panelen är en inbyggd `<dialog>` och går att öppna även medan man läser ett mejl, så att adresserna kan jämföras direkt. Ett e2e-test kontrollerar att allt i `world.json` listas.
