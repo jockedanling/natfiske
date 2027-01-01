@@ -94,6 +94,8 @@ sequenceDiagram
 ```
 Felvägar: `toggleFlag` och `selectPart` ignoreras om mejlet redan har en dom. `openEmail` på ett hanterat mejl visar feedbackskärmen igen. En okänd `partId` eller `emailId` ignoreras, och i dev loggas en varning. Den här reducern kastar aldrig fel.
 
+Navigering (preciserat i T2.6): `openEmail` fungerar från inkorgen, ett öppet mejl och feedbacken, eftersom inkorgslistan syns bredvid mejlet på desktop. `backToInbox` gäller bara ett mejl utan dom. Feedbacken lämnas med `closeFeedback`, så att nivåresultatet aldrig kan hoppas över. `goToLevels` och `goToStart` kastar den pågående nivåomgången (F10).
+
 ### Starta en nivå
 `LevelSelect` anropar `isUnlocked(progress, levels, id)` för att visa låsta nivåer och skickar `startLevel({ levelId, progress })`. Reducern kontrollerar upplåsningen igen och skapar en ny tom `LevelRun`.
 
