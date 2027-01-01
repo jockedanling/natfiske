@@ -99,7 +99,7 @@
   - Verifiera: `npm test -- content`, och användaren har godkänt.
   - Krav: F7, F11
   - Beror på: T2.10
-- [ ] **T3.2** 👤 Nivå 2, "Förklätt". 6 mejl, användaren granskar och godkänner.
+- [x] **T3.2** 👤 Nivå 2, "Förklätt". 6 mejl, användaren granskar och godkänner.
   - Klart när: Användaren har godkänt.
   - Verifiera: `npm test -- content`
   - Krav: F11
@@ -165,3 +165,4 @@
 - **2027-01-01:** T2.9 är klar. Överst i mejlprogrammet står spelarens namn, roll och arbetsplats (och adressen från 640 px) samt knappen "Kända avsändare". Panelen är en inbyggd `<dialog>` och går att öppna även medan man läser ett mejl, så att adresserna kan jämföras direkt. Ett e2e-test kontrollerar att allt i `world.json` listas.
 - **2027-01-01:** T2.10 är klar och därmed M2. Skillen `natfiske-niva` hänvisar till dokumenten för reglerna och har själv planering, mönsterkatalog, regler för äkta mejl, checklista för förklaringar, språkkrav och överlämning. Den testades genom att följas för hand på exempelmejlet `l1-streamly-betalning`, som gick från 3 till 4 krokar. Mejlet hade ett tecken som blandade stavfel och hot och en opersonlig hälsning som var ett omarkerat tecken, så att spelaren hade fått avdrag för att ha rätt. Förklaringarna säger nu också vad man ska göra i stället. **Till T3.1:** e2e och `App.test.tsx` spelar Fraktia-mejlet och behöver uppdateras när det byts ut.
 - **2027-01-01:** T3.1 är klar. Användaren godkände de 6 mejlen i nivå 1: Fraktia, Kustbanken, Streamly och Vinstlotteriet (phishing) samt Maria Holm och Kustbankens nyhetsbrev (äkta). Poängvärdena och stjärngränserna behålls, så ingen ny ADR behövs och frågan i SPEC är stängd. Nivån ger högst 1 400 p. Med rätt domar och inga falsklarm krävs 2, 8 respektive 14 av 16 krokar för 1, 2 och 3 stjärnor. E2e-testerna spelar det nya Fraktia-mejlet.
+- **2027-01-01:** T3.2 är klar. Användaren godkände de 6 mejlen i nivå 2: Legimo, Skattekontoret, Kustbanken och Fraktia (phishing) samt Fraktias påminnelse och Sara Ek (äkta). Varje falsk avsändare använder ett eget domänknep, och sändningsnumret i Saras mejl bekräftar Fraktias äkta påminnelse. Nivån har 14 krokar och ger högst 1 300 p. Ny regel i skillen: minst 13 krokar per nivå, annars räcker rätt domar utan flaggor till en stjärna. Totalt 149 tester.

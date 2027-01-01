@@ -27,6 +27,7 @@ Gör en tabell med en rad per mejl: id, dom, avsändare, mönster ur katalogen, 
 - Nivån blandar avsändare, kategorier och längd. Alla phishingmejl ska inte ha samma uppsättning tecken.
 - Minst ett äkta mejl ser misstänkt ut, och det andra är vardagligt.
 - Varken ordningen i inkorgen, längden eller förekomsten av länkar och bilagor avslöjar domen. Lägg inte alla äkta mejl sist, och låt något äkta mejl ha en länk eller bilaga.
+- Nivån har minst 13 varningstecken sammanlagt (med 4 phishing och 2 äkta). Annars räcker rätt domar utan en enda flagga till en stjärna, och T3.1 bygger på att det inte ska gå.
 - Mejl-id:n skrivs `l<nivå>-<avsändare>-<ämne>`, till exempel `l2-fraktia-ombud`.
 
 ## 3. Katalog över svenska phishingmönster

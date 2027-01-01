@@ -1,0 +1,225 @@
+{
+  "id": "level-2",
+  "order": 2,
+  "title": "Förklätt",
+  "description": "Felfri svenska och adresser som nästan stämmer. Läs domänerna noga.",
+  "emails": [
+    {
+      "id": "l2-fraktia-paminnelse",
+      "verdict": "legit",
+      "from": {
+        "name": "Fraktia",
+        "address": "avisering@fraktia.se"
+      },
+      "subject": {
+        "text": "Påminnelse: ditt paket skickas tillbaka på söndag"
+      },
+      "receivedAt": "fre 08:10",
+      "body": "Hej Alex!\n\nDitt paket med sändningsnummer 8830-2715 ligger kvar hos ombudet. Hämta det senast söndag kl. 20, annars går det tillbaka till avsändaren. Ta med legitimation.\n\n[Följ paketet](link:track)\n\nDet kostar ingenting att hämta ut paketet.\n\nHälsningar,\nFraktia",
+      "links": [
+        {
+          "id": "track",
+          "href": "https://fraktia.se/spara/8830-2715"
+        }
+      ],
+      "attachments": [],
+      "clues": [],
+      "summary": "Tidsfristen och länken kan se misstänkta ut, men både avsändaren och länken hör till fraktia.se. Sändningsnumret är dessutom detsamma som i Saras mejl, och ingen ber dig betala."
+    },
+    {
+      "id": "l2-legimo-certifikat",
+      "verdict": "phishing",
+      "from": {
+        "name": "Legimo",
+        "address": "no-reply@legimo.id-fornyelse.com",
+        "clue": "sender-subdomain"
+      },
+      "subject": {
+        "text": "Information om din e-legitimation"
+      },
+      "receivedAt": "tor 16:32",
+      "body": "Hej!\n\nVi byter säkerhetscertifikat i appen under januari. Bytet gäller alla som använder Legimo på mobil eller surfplatta. Det tar ungefär en minut.\n\n[[Din e-legitimation slutar fungera i kväll om du inte har gjort bytet.|deadline]] Så här går det till:\n[[Öppna Legimo och godkänn den förfrågan som kommer efter det här mejlet.|approve-request]]\n\nNär du är klar fungerar appen precis som förut.\n\nHälsningar,\nLegimo",
+      "links": [],
+      "attachments": [],
+      "clues": [
+        {
+          "id": "sender-subdomain",
+          "category": "sender",
+          "title": "Rätt namn på fel plats",
+          "explanation": "Domänen är det som står sist, här id-fornyelse.com. Ordet ”legimo” framför punkten kan vem som helst lägga till. Legimos riktiga domän är legimo.se."
+        },
+        {
+          "id": "deadline",
+          "category": "urgency",
+          "title": "Orimligt kort varsel",
+          "explanation": "En e-legitimation slutar inte gälla samma kväll som du får veta det. Öppna appen på egen hand och se efter om den verkligen behöver förnyas."
+        },
+        {
+          "id": "approve-request",
+          "category": "request",
+          "title": "Godkänna något du inte startat",
+          "explanation": "Den som godkänner en förfrågan skriver under med sitt namn, och här vet du inte på vad. Godkänn bara det du själv nyss har påbörjat."
+        }
+      ],
+      "summary": "Bedragaren försöker logga in som du och behöver att du godkänner det. Avbryt alltid en förfrågan som du inte själv har startat."
+    },
+    {
+      "id": "l2-skattekontoret-aterbaring",
+      "verdict": "phishing",
+      "from": {
+        "name": "Skattekontoret",
+        "address": "besked@skattekontoret.com",
+        "clue": "wrong-tld"
+      },
+      "subject": {
+        "text": "Besked om skatteåterbäring"
+      },
+      "receivedAt": "tor 10:15",
+      "body": "Hej!\n\nVi har gått igenom din senaste deklaration. Du har betalat 3 482 kr för mycket i skatt. Utbetalningen tar normalt fem bankdagar.\n\n[[Logga in och ange vilket kort pengarna ska sättas in på.|request-card]]\n[skattekontoret.se/aterbaring](link:refund)\n\n[[Har du inte svarat senast i morgon förlorar du rätten till pengarna.|deadline]] Beskedet finns också under Mina ärenden.\n\nHälsningar,\nSkattekontoret",
+      "links": [
+        {
+          "id": "refund",
+          "href": "https://skattekontoret.se.mina-arenden.com/aterbaring",
+          "clue": "link-subdomain"
+        }
+      ],
+      "attachments": [],
+      "clues": [
+        {
+          "id": "wrong-tld",
+          "category": "sender",
+          "title": "Fel toppdomän",
+          "explanation": "Myndighetens domän är skattekontoret.se, men det här kommer från skattekontoret.com. Det är två skilda domäner som kan ha olika ägare. Kontrollera även det som står efter sista punkten."
+        },
+        {
+          "id": "request-card",
+          "category": "request",
+          "title": "Ber om ditt kort",
+          "explanation": "För att betala ut skattepengar behövs inget kortnummer. Uppgifterna används i stället för att dra pengar från dig. Anmäl ditt bankkonto på myndighetens egen sajt om det behövs."
+        },
+        {
+          "id": "link-subdomain",
+          "category": "link",
+          "title": "Länken visar en annan adress",
+          "explanation": "Texten visar skattekontoret.se, men länken leder till mina-arenden.com. Läs fram till det första ensamma snedstrecket: det som står närmast före det är den riktiga domänen."
+        },
+        {
+          "id": "deadline",
+          "category": "urgency",
+          "title": "Hot om att förlora pengar",
+          "explanation": "En återbäring försvinner inte över en natt. Känner du dig jagad är det ett bra skäl att vänta och kontrollera saken i lugn och ro."
+        }
+      ],
+      "summary": "En falsk återbäring där du luras att lämna ut inloggning och kortuppgifter. Vill du veta om du har pengar att få tillbaka skriver du själv in skattekontoret.se."
+    },
+    {
+      "id": "l2-kustbanken-overforing",
+      "verdict": "phishing",
+      "from": {
+        "name": "Kustbanken",
+        "address": "kundservice@kustbankens.se",
+        "clue": "extra-letter"
+      },
+      "subject": {
+        "text": "Fråga om en överföring från ditt konto"
+      },
+      "receivedAt": "ons 19:48",
+      "body": "Hej Alex!\n\nVi har stoppat en överföring på 18 500 kr från ditt lönekonto. Mottagaren är ett konto som du inte har skickat pengar till tidigare. Pengarna ligger kvar tills överföringen har granskats.\n\n[[Svara med ditt mobilnummer så ringer en handläggare upp dig inom tio minuter.|callback]] [[Ha Legimo öppet, för du behöver legitimera dig flera gånger under samtalet.|identify]] [[Logga inte in i bankens app under tiden, eftersom det kan störa granskningen.|stay-out]] Samtalet tar ungefär en kvart.\n\nHälsningar,\nKundservice, Kustbanken",
+      "links": [],
+      "attachments": [],
+      "clues": [
+        {
+          "id": "extra-letter",
+          "category": "sender",
+          "title": "En bokstav för mycket",
+          "explanation": "Det står kustbankens.se med ett extra s. Bankens domän är kustbanken.se. Läs adressen bokstav för bokstav när ett mejl handlar om pengar."
+        },
+        {
+          "id": "callback",
+          "category": "request",
+          "title": "Vill ringa upp dig",
+          "explanation": "Banken har redan ditt nummer och behöver inte be om det. I ett samtal som bedragaren styr är det svårt att tänka klart. Ring banken själv i stället."
+        },
+        {
+          "id": "identify",
+          "category": "request",
+          "title": "Legitimering under samtalet",
+          "explanation": "Varje gång du legitimerar dig kan bedragaren logga in eller godkänna en överföring i ditt namn. Använd aldrig din e-legitimation för att någon som har kontaktat dig ber om det."
+        },
+        {
+          "id": "stay-out",
+          "category": "context",
+          "title": "Vill hålla dig borta från appen",
+          "explanation": "I appen skulle du se att ingen överföring har stoppats. Gör precis det som mejlet avråder från: logga in och titta efter."
+        }
+      ],
+      "summary": "Mejlet förbereder ett bedrägeri per telefon, där någon som låter som banken får dig att föra över dina egna pengar. Lägg på om någon ringer, och ring själv numret på kortets baksida."
+    },
+    {
+      "id": "l2-fraktia-ombokning",
+      "verdict": "phishing",
+      "from": {
+        "name": "Fraktia",
+        "address": "avisering@fraktia-ombud.se",
+        "clue": "sender-domain"
+      },
+      "subject": {
+        "text": "Vi missade dig i dag"
+      },
+      "receivedAt": "tis 12:05",
+      "body": "Hej!\n\nBudet var hos dig kl. 11.20 men ingen öppnade. Paketet är nu tillbaka på terminalen. Vi kör ut det igen när du har valt en ny tid.\n\n[[Ombokningen kostar 19 kr och betalas med kort.|rebooking-fee]]\n[fraktia.se/omboka](link:rebook)\n\nDu kan välja mellan förmiddag, eftermiddag och kväll.\n\nHälsningar,\nFraktia",
+      "links": [
+        {
+          "id": "rebook",
+          "href": "https://fraktia-ombud.se/omboka",
+          "clue": "link-text"
+        }
+      ],
+      "attachments": [],
+      "clues": [
+        {
+          "id": "sender-domain",
+          "category": "sender",
+          "title": "Trovärdigt tillägg i domänen",
+          "explanation": "Ordet ”ombud” låter rätt för ett paketbolag, och .se ser svenskt ut. Men fraktia-ombud.se är inte fraktia.se. Jämför med listan över kända avsändare."
+        },
+        {
+          "id": "rebooking-fee",
+          "category": "request",
+          "title": "Avgift för ny leverans",
+          "explanation": "Någon vill ha ditt kortnummer, och de 19 kronorna är bara förevändningen. Kontrollera i Fraktias app om det finns en missad leverans innan du betalar något."
+        },
+        {
+          "id": "link-text",
+          "category": "link",
+          "title": "Länktexten stämmer inte",
+          "explanation": "Det står fraktia.se/omboka, men länken går till fraktia-ombud.se. En länk kan ha vilken text som helst, så granska alltid adressen bakom den."
+        }
+      ],
+      "summary": "Ett paketbedrägeri med en liten avgift som lockbete. Är du osäker på om du har ett paket på väg söker du på sändningsnumret i Fraktias app."
+    },
+    {
+      "id": "l2-sara-varuprover",
+      "verdict": "legit",
+      "from": {
+        "name": "Sara Ek",
+        "address": "sara.ek@fjallgren.se"
+      },
+      "subject": {
+        "text": "Varuproverna är på väg"
+      },
+      "receivedAt": "mån 14:05",
+      "body": "Hej Alex!\n\nEftersom du jobbar hemma i veckan har jag skickat varuproverna till ditt ombud med Fraktia. Sändningsnumret är 8830-2715. Kan du hämta ut paketet och ta med det till kontoret nästa vecka?\n\nEn lista över vad som ska finnas i lådan ligger i bilagan. Säg till om något saknas.\n\n/Sara",
+      "links": [],
+      "attachments": [
+        {
+          "id": "lista",
+          "filename": "varuprover.xlsx",
+          "size": "18 kB"
+        }
+      ],
+      "clues": [],
+      "summary": "Ett vanligt mejl från en kollega, skickat från rätt adress. Bilagan är en vanlig lista som hör ihop med ärendet. Sändningsnumret hjälper dig dessutom att känna igen Fraktias riktiga påminnelse."
+    }
+  ]
+}
