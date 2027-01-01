@@ -1,1 +1,40 @@
 @import "tailwindcss";
+@import "@fontsource-variable/recursive/casl.css";
+
+/* Tokens from docs/DESIGN.md. Signal colours always carry black text. */
+@theme {
+  --color-djuphav: #0e3b4f;
+  --color-sjo: #1b6e8a;
+  --color-skum: #e8f5f2;
+  --color-flote: #ff5a36;
+  --color-sjomarke: #22b573;
+  --color-kardinal: #ffc531;
+  --color-black: #13212c;
+
+  --font-game: "Recursive Variable", system-ui, sans-serif;
+  --font-mail: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-djuphav);
+    font-family: var(--font-game);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sjo);
+    outline-offset: 2px;
+  }
+}
+
+/* The game's playful voice: titles, points and verdicts. */
+@utility voice {
+  font-family: var(--font-game);
+  font-variation-settings: "CASL" 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}

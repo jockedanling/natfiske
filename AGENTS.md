@@ -61,7 +61,6 @@ natfiske/
 │   │   ├── levels/      # level-1.json … level-4.json
 │   │   └── index.ts     # Laddar och validerar allt innehåll
 │   ├── ui/              # React-komponenter, en komponent per fil (PascalCase.tsx)
-│   ├── spike/           # TILLFÄLLIG: spiken från T1.4, tas bort i T2.7
 │   ├── App.tsx          # Kopplar reducern till skärmarna
 │   └── main.tsx
 ├── e2e/                 # Playwright-tester, *.spec.ts

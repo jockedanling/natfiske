@@ -7,8 +7,8 @@ test("shows the title, Tailwind styling and the fiction disclaimer", async ({
 
   const heading = page.getByRole("heading", { level: 1, name: "Nätfiske" });
   await expect(heading).toBeVisible();
-  // text-blue-700 is not the default text colour, so this proves Tailwind is applied.
-  await expect(heading).not.toHaveCSS("color", "rgb(0, 0, 0)");
+  // White is not the default text colour, so this proves Tailwind is applied.
+  await expect(heading).toHaveCSS("color", "rgb(255, 255, 255)");
 
   await expect(
     page.getByText(
