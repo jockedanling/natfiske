@@ -66,7 +66,7 @@ natfiske/
 ├── e2e/                 # Playwright-tester, *.spec.ts
 ├── playwright.config.ts # Projekten desktop + mobile, webServer = build + preview
 ├── vite.config.ts       # Även Vitest-konfigurationen (blocket test)
-├── .claude/skills/natfiske-niva/   # Skill för att skriva nivåinnehåll (skapas i T2.10)
+├── .claude/skills/natfiske-niva/   # Skill för att skriva nivåinnehåll
 ├── .github/workflows/ci.yml        # Lint, test, bygge, e2e och publicering till Pages
 └── docs/                # Underlaget (se ovan)
 ```
@@ -89,7 +89,7 @@ natfiske/
 - **Ändra inte ett 🔒-beslut.** Stanna och fråga.
 - **Ändrade beslut dokumenteras** i en ny ADR i `docs/decisions/`, och berörda dokument uppdateras.
 - **TypeScript är nytt för användaren.** När du för första gången använder något i TypeScript som går utöver vanlig JavaScript, till exempel unioner, generiska typer, `z.infer` eller `satisfies`, förklarar du det med 1–2 meningar i ditt svar. Skriv det inte i kodkommentarer. Håll typerna enkla och undvik avancerad typprogrammering.
-- **Innehåll:** Mejl skrivs som utkast med skillen `natfiske-niva` (efter T2.10). En nivå räknas som klar först när användaren uttryckligen har godkänt den.
+- **Innehåll:** Mejl skrivs som utkast med skillen `natfiske-niva`. En nivå räknas som klar först när användaren uttryckligen har godkänt den.
 - **Nya beroenden:** Paketen i den fasta listan i ARCHITECTURE ("Beroenden") installerar du först när en uppgift behöver dem. Allt utöver listan kräver att du frågar först, även små paket. Paket som Vite-mallen tar med och som inte finns i listan tar du bort utan att fråga.
 - **Maskinen:** Node 22.19.0 och npm 10.9 finns. Det är okänt om nvm finns. `gh` är inloggat som `jockedanling`.
 - **Manuella kontroller** ("kontrollera manuellt" i PLAN): Om du har ett webbläsarverktyg gör du dem själv med en skärmdump. Annars ber du användaren göra dem och fortsätter så länge med nästa uppgift.

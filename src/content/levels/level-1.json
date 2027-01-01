@@ -162,10 +162,10 @@
         "clue": "sender-domain"
       },
       "subject": {
-        "text": "Din betalning misslyckades"
+        "text": "Din betalning gick inte igenom"
       },
       "receivedAt": "fre 07:30",
-      "body": "Hej kära kund. [[Vi kunde inte dra pengar för ditt abonemang och därför kommer ditt konto att stängas.|language-errors]] Uppdatera dina kortuppgifter via [denna länk](link:update).\n\nOm du redan har uppdaterat dina uppgifter kan du bortse från det här mejlet.\n\nHälsningar,\nStreamly",
+      "body": "[[Vi har försökt dra pengarna för ditt abonemang men betalning kunde inte genomföras.|language-errors]] Det gäller månadsavgiften för januari på 129 kr. Ibland beror det på att kortet har gått ut. Du byter kort på [Mitt konto](link:update).\n\n[[Gör du inget före midnatt raderas ditt konto och alla dina listor.|urgency-midnight]] När betalningen har gått igenom fortsätter allt som vanligt. Du behöver inte installera om appen.\n\nHälsningar,\nStreamly",
       "links": [
         {
           "id": "update",
@@ -179,22 +179,28 @@
           "id": "sender-domain",
           "category": "sender",
           "title": "Fel avsändardomän",
-          "explanation": "Streamly skickar från @streamly.se. streamly-betalning.net är en annan domän."
+          "explanation": "Streamly skickar från @streamly.se, men det här kommer från streamly-betalning.net. Jämför adressen med den du känner till, för vem som helst kan skriva ”Streamly” som namn."
         },
         {
           "id": "language-errors",
           "category": "language",
-          "title": "Stavfel och hot",
-          "explanation": "”Abonemang” är felstavat, och hotet om att stänga kontot ska stressa dig. Ett riktigt företag korrekturläser sina utskick och vet vad du heter."
+          "title": "Språkfel i ett utskick",
+          "explanation": "”Abonemang” är felstavat och det ska stå ”betalningen”. Ett enstaka fel bevisar inget, men två i samma mening är skäl att granska avsändaren och länken extra noga."
+        },
+        {
+          "id": "urgency-midnight",
+          "category": "urgency",
+          "title": "Hot och orimlig tidsfrist",
+          "explanation": "Hotet om att allt raderas i natt ska få dig att klicka innan du hinner tänka. Ta den tid du behöver och kontrollera först i appen om betalningen verkligen saknas."
         },
         {
           "id": "link-domain",
           "category": "link",
           "title": "Länken går till fel domän",
-          "explanation": "Länken leder till streamly-betalning.net. Uppdatera kortuppgifter bara inne i tjänsten."
+          "explanation": "Det står ”Mitt konto”, men länken leder till streamly-betalning.net och inte till streamly.se. Öppna appen själv om du behöver byta kort."
         }
       ],
-      "summary": "Ett falskt betalningsmejl. Logga in på Streamly som vanligt och kontrollera ditt abonnemang där."
+      "summary": "Ett falskt betalningsmejl som vill åt dina kortuppgifter. Öppna Streamly som du brukar. Om något är fel med betalningen syns det där."
     },
     {
       "id": "l1-maria-fika",
