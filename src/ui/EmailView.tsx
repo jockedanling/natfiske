@@ -1,14 +1,17 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { toParts, type Part } from "../engine/parts.ts";
 import type { Email, Verdict } from "../engine/schema.ts";
+import type { EmailResult } from "../engine/scoring.ts";
 import { PartButton } from "./PartButton.tsx";
 import { StatusBar } from "./StatusBar.tsx";
+import { useFocusOnMount } from "./useFocusOnMount.ts";
 
 interface EmailViewProps {
   email: Email;
   flaggedPartIds: readonly string[];
   selectedPartId: string | null;
-  locked: boolean;
+  /** Set once the email has a verdict: locks the parts and reveals the clues. */
+  result: EmailResult | undefined;
   onSelect: (partId: string | null) => void;
   onVerdict: (verdict: Verdict) => void;
   onBack: () => void;
@@ -19,20 +22,17 @@ export function EmailView({
   email,
   flaggedPartIds,
   selectedPartId,
-  locked,
+  result,
   onSelect,
   onVerdict,
   onBack,
 }: EmailViewProps) {
-  const articleRef = useRef<HTMLElement>(null);
+  // Continue reading and tabbing from the email that was just opened.
+  const articleRef = useFocusOnMount<HTMLElement>({ preventScroll: true });
   const [previewHref, setPreviewHref] = useState<string | null>(null);
   const { header, body, attachments } = toParts(email);
   const [from, subject] = header;
-
-  // Continue reading and tabbing from the email that was just opened.
-  useEffect(() => {
-    articleRef.current?.focus({ preventScroll: true });
-  }, []);
+  const locked = result !== undefined;
 
   // Keep the selected part clear of the bottom sheet on small screens.
   useEffect(() => {
@@ -40,13 +40,19 @@ export function EmailView({
     articleRef.current
       ?.querySelector(`[data-part-id="${selectedPartId}"]`)
       ?.scrollIntoView({ block: "nearest" });
-  }, [selectedPartId]);
+  }, [articleRef, selectedPartId]);
 
   const partProps = (part: Part) => ({
     part,
     selected: part.id === selectedPartId,
     flagged: flaggedPartIds.includes(part.id),
     locked,
+    reveal:
+      result && part.clueId
+        ? result.hits.includes(part.clueId)
+          ? ("hit" as const)
+          : ("missed" as const)
+        : undefined,
     onSelect: (partId: string) =>
       onSelect(partId === selectedPartId ? null : partId),
     onPreviewLink: setPreviewHref,
@@ -76,7 +82,7 @@ export function EmailView({
           {subject && <PartButton {...partProps(subject)} />}
         </h2>
         <p className="text-sm">
-          <span className="text-slate-600">Från: </span>
+          <span className="mr-1 text-slate-600">Från: </span>
           {from && <PartButton {...partProps(from)} />}
         </p>
         <p className="text-[13px] text-slate-600">{email.receivedAt}</p>

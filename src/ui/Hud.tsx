@@ -1,15 +1,18 @@
 import type { Level } from "../engine/schema.ts";
 import { scoreLevel } from "../engine/scoring.ts";
 import type { LevelRun } from "../engine/gameReducer.ts";
+import { ConfirmButton } from "./ConfirmButton.tsx";
 
 interface HudProps {
   level: Level;
   run: LevelRun;
   openEmailId: string | null;
+  /** Leaves the level; the unfinished run is not kept (F10). */
+  onLeave: () => void;
 }
 
 /** Level, one float per email, flags in the open email and total points. */
-export function Hud({ level, run, openEmailId }: HudProps) {
+export function Hud({ level, run, openEmailId, onLeave }: HudProps) {
   const handled = Object.keys(run.results).length;
   const flagCount = openEmailId ? (run.flags[openEmailId] ?? []).length : 0;
   const { points } = scoreLevel(level, run.results);
@@ -53,6 +56,16 @@ export function Hud({ level, run, openEmailId }: HudProps) {
         )}
         <span className="voice">{points.toLocaleString("sv-SE")} p</span>
       </p>
+      <div className="text-sm">
+        <ConfirmButton
+          label="Avsluta nivån"
+          question="Avsluta nivån? Resultatet sparas inte."
+          confirmLabel="Ja, avsluta"
+          cancelLabel="Spela vidare"
+          needsConfirm={handled > 0}
+          onConfirm={onLeave}
+        />
+      </div>
     </div>
   );
 }

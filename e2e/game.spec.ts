@@ -11,8 +11,13 @@ const inspector = (page: Page) =>
 const feedback = (page: Page) =>
   page.getByRole("region", { name: "Resultat för mejlet" });
 
-const openFraktia = async (page: Page, isMobile: boolean) => {
+const startGame = async (page: Page, isMobile: boolean) => {
   await page.goto("./");
+  await press(page.getByRole("button", { name: "Börja spela" }), isMobile);
+};
+
+const openFraktia = async (page: Page, isMobile: boolean) => {
+  await startGame(page, isMobile);
   await press(
     inbox(page).getByRole("button", { name: /Fraktia Kundtjänst/ }),
     isMobile,
@@ -66,6 +71,12 @@ test("flags count towards the verdict, which locks the email", async ({
 
   // 100 (verdict) + 50 (one hit) - 25 (one false flag) = 125 of 300.
   await expect(feedback(page).getByText("125 av 300 p")).toBeVisible();
+  // Every clue is explained, and the exact phrase is marked in the email.
+  await expect(feedback(page).getByText("Krokar du hittade (1)")).toBeVisible();
+  await expect(feedback(page).getByText("Krokar du missade (3)")).toBeVisible();
+  await expect(feedback(page).getByText("Falsklarm (1)")).toBeVisible();
+  await expect(email.locator("mark")).toHaveText(/^Om avgiften inte betalas/);
+  await expect(email.getByText("(krok du missade)")).toHaveCount(3);
   await expect(email.getByRole("button", { name: "Det är äkta" })).toBeHidden();
 
   await press(
@@ -77,8 +88,11 @@ test("flags count towards the verdict, which locks the email", async ({
   ).toBeVisible();
 });
 
-test("the level can be played to the result", async ({ page, isMobile }) => {
-  await page.goto("./");
+test("a finished level is saved and shown after a reload", async ({
+  page,
+  isMobile,
+}) => {
+  await startGame(page, isMobile);
   const items = inbox(page).getByRole("button");
   await expect(items).toHaveCount(6);
   for (let index = 0; index < 6; index += 1) {
@@ -90,9 +104,14 @@ test("the level can be played to the result", async ({ page, isMobile }) => {
     );
   }
   await expect(
-    page.getByRole("heading", { name: "Nivån är klar" }),
+    page.getByRole("heading", { name: "Inga stjärnor den här gången" }),
   ).toBeVisible();
-  await press(page.getByRole("button", { name: "Spela igen" }), isMobile);
+  await page.reload();
+  await press(page.getByRole("button", { name: "Fortsätt spela" }), isMobile);
+  // Two of the six emails are legitimate: 2 x 100 points.
+  const level = page.getByRole("button", { name: /Nivå 1:.*Bästa: 200 p/ });
+  await expect(level).toBeVisible();
+  await press(level, isMobile);
   await expect(inbox(page).getByText("Oläst")).toHaveCount(6);
 });
 

@@ -7,6 +7,8 @@ interface PartButtonProps {
   flagged: boolean;
   /** True once the email has a verdict: parts can no longer be selected. */
   locked: boolean;
+  /** Shown after the verdict: was this part's clue found or missed? */
+  reveal?: "hit" | "missed" | undefined;
   onSelect: (partId: string) => void;
   /** Called with the real address of a hovered or focused link, then null. */
   onPreviewLink: (href: string | null) => void;
@@ -25,6 +27,7 @@ export function PartButton({
   selected,
   flagged,
   locked,
+  reveal,
   onSelect,
   onPreviewLink,
   children,
@@ -41,6 +44,10 @@ export function PartButton({
     part.kind === "link" ? "underline" : "",
     part.kind === "link" && !flagged ? "text-sjo" : "",
     selected ? "ring-2 ring-sjo" : "",
+    reveal === "hit" ? "outline-2 outline-offset-2 outline-sjomarke" : "",
+    reveal === "missed"
+      ? "outline-2 outline-offset-2 outline-dashed outline-flote"
+      : "",
   ].join(" ");
   const shared = {
     "aria-pressed": flagged,
@@ -51,8 +58,14 @@ export function PartButton({
   };
   const content = (
     <>
-      {children ?? part.text}
+      {reveal && <HookIcon />}
+      {children ?? <PartText part={part} reveal={reveal} />}
       {flagged && <span aria-hidden="true"> ⚑</span>}
+      {reveal && (
+        <span className="sr-only">
+          {reveal === "hit" ? " (krok du hittade)" : " (krok du missade)"}
+        </span>
+      )}
     </>
   );
 
@@ -97,5 +110,38 @@ export function PartButton({
     >
       {content}
     </span>
+  );
+}
+
+/** The part's text, with the exact phrase marked once the clue is revealed. */
+function PartText({ part, reveal }: Pick<PartButtonProps, "part" | "reveal">) {
+  if (!reveal || !part.highlight) return part.text;
+  const { start, end } = part.highlight;
+  return (
+    <>
+      {part.text.slice(0, start)}
+      <mark
+        className={`bg-transparent font-semibold text-black underline decoration-2 underline-offset-4 ${
+          reveal === "hit" ? "decoration-sjomarke" : "decoration-flote"
+        }`}
+      >
+        {part.text.slice(start, end)}
+      </mark>
+      {part.text.slice(end)}
+    </>
+  );
+}
+
+function HookIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 12 16"
+      className="mr-1 inline h-4 w-3 fill-none stroke-black"
+      strokeWidth="2"
+      strokeLinecap="round"
+    >
+      <path d="M9 1 V10 a3.5 3.5 0 0 1 -7 0 V7 l2.5 2" />
+    </svg>
   );
 }
